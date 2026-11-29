@@ -538,7 +538,7 @@ function App(){
   }
   async function removeRecord(table,id,setter,list){
     if(!cloudReady || !session?.user){setToast('Connect to Supabase and sign in before changing data.');return;}
-    if(table==='transactions'){const lk=sharedLoanOf((transactions||[]).find(t=>String(t.id)===String(id)));if(lk){setToast(`This is linked to a loan with ${lk}. Change it from Debts & installments.`);return;}}
+    if(table==='transactions'){const tx0=(transactions||[]).find(t=>String(t.id)===String(id));const lk=sharedLoanOf(tx0);if(lk){const lid=tx0.loan_given_id;const asked=fr.cancels?.[String(lid)];if(asked){setToast(String(asked)===String(session?.user?.id)?`Waiting for ${lk} to agree to cancel this loan.`:`${lk} asked to cancel this loan. Answer it from Debts & installments → Loans.`);return;}requestConfirm('Cancel this loan with '+lk+'?',`This transaction belongs to a loan you share with ${lk}, so it can only be removed for both of you. ${lk} gets a request; when they agree, the loan and all its transactions are removed for both of you.`,()=>cancelLoanAsk({id:lid},lk),'Send request');return;}}
     if(table==='financial_accounts'&&isGoalsAccount((list||[]).find(x=>String(x.id)===String(id)))){setToast('The system Goals account cannot be deleted.');return;}
     const deletedTransaction=table==='transactions'?(transactions||[]).find(t=>String(t.id)===String(id)):null;
     const linkedDebtPayment=deletedTransaction&&deletedTransaction.type==='Expense'&&deletedTransaction.debt_id&&String(deletedTransaction.notes||'').startsWith('Debt installment ')?deletedTransaction:null;
