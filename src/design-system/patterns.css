@@ -1006,3 +1006,4 @@
 .loan-cancel-link:hover{color:var(--ds-danger,#c0392b)}
 .loan-cancel.is-ask{flex-wrap:wrap}
 .loan-cancel-actions{display:flex;gap:8px;margin-left:auto}
+.debt-done-row:has(.loan-cancel){flex-wrap:wrap}.debt-done-row>.loan-cancel{flex-basis:100%}
