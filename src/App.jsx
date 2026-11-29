@@ -1209,7 +1209,7 @@ function App(){
       if(!record){
         if(cloudReady&&session?.user){const {error}=await supabase.from('recurring_payments').update(patch).eq('id',r.id);if(error)throw error;}
         setRecurring(old=>old.map(x=>x.id===r.id?{...x,...patch}:x));
-      } else if(cloudReady&&session?.user&&!isPart&&already===0){
+      } else if(cloudReady&&session?.user&&!isPart&&already===0&&!isCard(accounts.find(a=>String(a.id)===String(accId)))){
         const {error}=await supabase.rpc('mark_recurring_payment_paid',{p_payment_id:r.id,p_paid_date:paidDate,p_account_id:accId});
         if(error)throw error;
         const [t,rec]=await Promise.all([supabase.from('transactions').select('*').order('transaction_date',{ascending:false}),supabase.from('recurring_payments').select('*').order('next_due_date',{ascending:true})]);

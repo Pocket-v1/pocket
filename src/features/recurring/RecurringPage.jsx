@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CalendarDays, CreditCard, Pencil, Plus, Repeat2, Trash2 } from '../../lib/icons.jsx';
 import { MetricCard } from '../../components/ui/MetricCard.jsx';
 import { PageHeading } from '../../components/ui/PageHeading.jsx';
-import { isLiability } from '../../lib/credit.js';
+import { isCard, isLiability } from '../../lib/credit.js';
 import { isGoalsAccount } from '../../lib/features.js';
 import { fmt, localISODate, shortDate } from '../../lib/format.js';
 
@@ -10,7 +10,7 @@ export function RecurringPage(p){
  const {accounts=[],recurring,setModal,setEditing,removeRecord,markRecurringPaid,paidBusy,deleteRecurringPayment,toggleRecurringActive}=p;
  const live=recurring.filter(r=>r.is_active!==false);
  const [payTarget,setPayTarget]=useState(null),[payAcc,setPayAcc]=useState(''),[payRecord,setPayRecord]=useState(true),[payMode,setPayMode]=useState('full'),[payPart,setPayPart]=useState('');
- const spendable=accounts.filter(a=>!isLiability(a)&&!isGoalsAccount(a));
+ const spendable=accounts.filter(a=>(!isLiability(a)||isCard(a))&&!isGoalsAccount(a));
  const left=r=>Math.max(0,Number(r.amount||0)-Number(r.paid_amount||0));
  const openPay=r=>{setPayTarget(r);setPayAcc(r.account_id||spendable[0]?.id||'');setPayRecord(true);setPayMode('full');setPayPart('')};
  const partNum=Number(payPart)||0,partOk=payMode==='full'||(partNum>0&&partNum<left(payTarget||{}));
