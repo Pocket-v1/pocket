@@ -1007,3 +1007,6 @@
 .loan-cancel.is-ask{flex-wrap:wrap}
 .loan-cancel-actions{display:flex;gap:8px;margin-left:auto}
 .debt-done-row:has(.loan-cancel){flex-wrap:wrap}.debt-done-row>.loan-cancel{flex-basis:100%}
+
+/* Budgets: point to another month that has budgets */
+.budget-other-month{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:12px 16px;border:1px solid var(--ds-border);border-radius:14px;background:var(--ds-brand-soft);color:var(--ds-text);font-size:14px}
