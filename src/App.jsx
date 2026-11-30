@@ -550,8 +550,9 @@ function App(){
         const {data,error}=await supabase.from(table).delete().eq('id',id).eq('user_id',session.user.id).select('id');
         if(error){setToast(`Could not delete item: ${error.message}`);return;}
         if(!data||data.length===0){
-          setToast('Could not delete this item. Check your connection and account permissions, then refresh and try again.');
-          return;
+          // Nothing matched: it is already gone from your account (for example deleted on another device).
+          const still=await supabase.from(table).select('id').eq('id',id).eq('user_id',session.user.id).maybeSingle();
+          if(still.error||still.data){setToast('Could not delete this item. Check your connection, then refresh and try again.');return;}
         }
       }
       setter(old=>Array.isArray(old)?old.filter(x=>String(x.id)!==String(id)):list.filter(x=>String(x.id)!==String(id)));
@@ -1291,6 +1292,9 @@ function App(){
     let t=null;const friendsLater=()=>{clearTimeout(t);t=setTimeout(()=>frRef.current?.refresh(),400);};
     const smsCount=()=>supabase.from('sms_inbox').select('id',{count:'exact',head:true}).eq('status','pending').then(r=>{if(!r.error)setPendingSms(r.count||0)});
     const mine={schema:'public',filter:`user_id=eq.${uid}`};
+    // When the app comes back to the front, reload transactions so anything changed on another device shows up.
+    const resync=()=>{if(document.visibilityState!=='visible')return;supabase.from('transactions').select('*').order('transaction_date',{ascending:false}).then(r=>{if(!r.error&&Array.isArray(r.data))setTransactions(r.data);});};
+    document.addEventListener('visibilitychange',resync);
     const ch=supabase.channel('pocket-live-'+uid)
       .on('postgres_changes',{...mine,event:'*',table:'transactions'},apply(setTransactions))
       .on('postgres_changes',{...mine,event:'*',table:'financial_accounts'},apply(setAccounts))
@@ -1303,7 +1307,7 @@ function App(){
       .on('postgres_changes',{schema:'public',event:'*',table:'loan_payments'},friendsLater)
       .on('postgres_changes',{schema:'public',event:'*',table:'friendships'},friendsLater)
       .subscribe();
-    return()=>{clearTimeout(t);supabase.removeChannel(ch);};
+    return()=>{clearTimeout(t);document.removeEventListener('visibilitychange',resync);supabase.removeChannel(ch);};
   },[cloudReady,session?.user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(()=>{if(!cloudReady||!session?.user?.id)return;const ping=()=>{refreshInbox();window.dispatchEvent(new Event('pocket-inbox-changed'));};const ch=supabase.channel('pocket-inbox-'+session.user.id).on('postgres_changes',{event:'*',schema:'public',table:'support_messages'},ping).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_replies'},ping).subscribe();return()=>{supabase.removeChannel(ch);};},[session?.user?.id,refreshInbox]);
   useEffect(()=>{
