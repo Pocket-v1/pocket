@@ -1,3 +1,4 @@
+import { localISODate } from './format.js';
 // Free, rule-based "brain" for the chat on top of parseChat.
 // parseMessage(text, ctx) -> array of results:
 //   {draft}            a card to confirm (expense, income, transfer, goal, debt, bill, fuel, service, budget, newbill)
@@ -164,7 +165,7 @@ function one(raw, ctx) {
     const person = f ? f.name : rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : '';
     const usable = (ctx.accounts || []).filter(a => !a.is_system);
     const acc = usable.find(a => String(a.id) === String(ctx.defaultAccountId)) || usable[0];
-    if (amount > 0) return { draft: { kind: 'lend', amount, person, friendId: f?.friend_id || '', accountId: acc?.id || '', date: new Date().toISOString().slice(0, 10), rawText: raw } };
+    if (amount > 0) return { draft: { kind: 'lend', amount, person, friendId: f?.friend_id || '', accountId: acc?.id || '', date: localISODate(), rawText: raw } };
   }
 
   // Open a page

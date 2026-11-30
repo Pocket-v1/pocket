@@ -1,3 +1,4 @@
+import { localISODate } from './format.js';
 // Free, rule-based parser for the "Add by typing" chat. No AI, no network.
 // parseChat(text, ctx) -> draft object the confirm card can edit, or {error}.
 import { normalizeDigits } from './smsParser.js';
@@ -114,7 +115,7 @@ const STOP = new RegExp(`(^|\\s)(${[...INCOME_W, ...TRANSFER_W, ...GOAL_W, ...DE
 
 export function parseChat(text, ctx = {}) {
   const {
-    accounts = [], debts = [], recurring = [], goals = [], expenseCats = [], incomeCats = [], today = new Date().toISOString().slice(0, 10), defaultAccountId = '', memory = readMemory()
+    accounts = [], debts = [], recurring = [], goals = [], expenseCats = [], incomeCats = [], today = localISODate(), defaultAccountId = '', memory = readMemory()
   } = ctx;
   const t = norm(text);
   if (!t) return { error: 'empty' };
