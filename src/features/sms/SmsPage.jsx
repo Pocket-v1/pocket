@@ -260,7 +260,14 @@ export function SmsPage({ focusAccount = null, onFocusDone, debts = [], recurrin
     ...debts.filter(d => Number(d.remaining_amount || 0) > 0).map(d => ({ kind: 'debt', key: `debt:${d.id}`, label: `${d.name} · ${fmt(d.monthly_payment || d.remaining_amount)}` })),
     ...recurring.filter(r => r.is_active !== false).map(r => ({ kind: 'bill', key: `bill:${r.id}`, label: `${r.name} · ${fmt(r.amount)}` })),
   ];
+  const approving = useRef(new Set());
   const approve = async (x, opts = {}) => {
+    // One approval per message, even if Approve is tapped twice.
+    if (approving.current.has(x.id)) return false;
+    approving.current.add(x.id);
+    try { return await approveOnce(x, opts); } finally { setTimeout(() => approving.current.delete(x.id), 4000); }
+  };
+  const approveOnce = async (x, opts = {}) => {
     const amount = Number(x._amount);
     if (!(amount > 0)) { setEditing(x.id, true); setToast('Enter the amount first'); return false; }
     if (!x._acc) { setEditing(x.id, true); setToast('Choose the account'); return false; }

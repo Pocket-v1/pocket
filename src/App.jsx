@@ -529,11 +529,19 @@ function App(){
     savings_goals:{max:2,label:'goals',count:()=>goals.filter(g=>!g.completed_at).length},
     recurring_payments:{max:2,label:'bills',count:()=>recurring.filter(r=>r.is_active!==false).length},
   };
+  const recentSaves=useRef(new Map());
   async function saveRecord(table,record,existingId){
     if(!cloudReady || !session?.user){setToast('Connect to Supabase and sign in before saving data.');return null;}
     const payload={...record,user_id:session.user.id};delete payload.id;
     if(!existingId&&!plus.active&&!isAdmin){const lim=FREE_LIMITS[table];if(lim){const n=lim.count();if(n>=lim.max){setFreeLimitHit({what:lim.label,max:lim.max});return null;}}}
-    const res=existingId?await supabase.from(table).update(payload).eq('id',existingId).select().single():await supabase.from(table).insert(payload).select().single();
+    // Stop double saves: the same new record sent again within a few seconds (double tap, slow network) is saved once.
+    const dupKey=existingId?null:table+'|'+JSON.stringify(Object.keys(payload).sort().map(k=>[k,payload[k]]));
+    if(dupKey){const prev=recentSaves.current.get(dupKey);if(prev&&Date.now()-prev.at<8000){return prev.promise;}}
+    const run=(async()=>existingId?await supabase.from(table).update(payload).eq('id',existingId).select().single():await supabase.from(table).insert(payload).select().single())();
+    let pending=null;
+    if(dupKey){pending=run.then(r=>r.error?null:r.data);recentSaves.current.set(dupKey,{at:Date.now(),promise:pending.then(()=>null)});for(const [k,v] of recentSaves.current)if(Date.now()-v.at>60000)recentSaves.current.delete(k);}
+    const res=await run;
+    if(dupKey&&res.error)recentSaves.current.delete(dupKey);
     if(res.error){const m=/FREE_LIMIT:(\w+):(\d+)/.exec(res.error.message||'');if(m){setFreeLimitHit({what:m[1],max:Number(m[2])});return null;}setToast(res.error.message);return null;}return res.data;
   }
   async function removeRecord(table,id,setter,list){
