@@ -655,7 +655,7 @@ function App(){
         const dp={name:d.name,debt_type:d.debt_type||'Other',lender:d.lender||'',account_id:d.account_id||null,original_amount:r2(Number(d.original_amount||0)+add),remaining_amount:r2(Number(d.remaining_amount||0)+add),monthly_payment:d.monthly_payment,due_date:d.due_date||null,frequency:d.frequency||'Monthly',notes:d.notes||'',start_date:d.start_date||null,term_months:d.term_months||null,total_repayment:r2(Number(d.total_repayment||d.original_amount||0)+add),interest_rate:Number(d.interest_rate||0),paid_installments:d.paid_installments||0,amount_paid:Number(d.amount_paid||0)};
         const ds=await saveRecord('debts',dp,d.id);
         if(ds){setDebts(old=>old.map(x=>x.id===d.id?ds:x));setModal(null);setEditing(null);setTxPresetAccount('');setToast(add>0?`${editing?'Saved':'Income added'} · ${d.name} went up by ${fmt(add)}`:`Saved · ${d.name} went down by ${fmt(-add)}`);return true;}
-        setToast('Income added, but the debt could not be updated');return true;
+        setModal(null);setEditing(null);setTxPresetAccount('');setToast('Income saved, but the debt could not be updated. Change the debt amount from Debts & installments.');return true;
       }
     }
     setModal(null);setEditing(null);setTxPresetAccount('');setToast(editing?'Transaction updated':'Transaction added');return true;
