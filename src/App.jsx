@@ -1434,7 +1434,7 @@ function App(){
         {canSeeCurrentPage&&(page==='Recurring payments'||page==='Subscriptions & bills')&&<RecurringPage {...{accounts,recurring,toggleRecurringActive,setModal,setEditing,setToast,removeRecord,setRecurring,markRecurringPaid,paidBusy,deleteRecurringPayment}}/>}
         </>}
       </div>
-      <footer className="footer"><span>Pocket Finance <span className="footer-dot">•</span> Make room for what matters.</span><span>Currency: {currency}</span></footer>
+      <footer className="footer"><span>Pocket Finance <span className="footer-dot">•</span> Make room for what matters.</span><a className="footer-powered" href="https://elitetechegy.com" target="_blank" rel="noopener noreferrer">Powered by <b>elitetechegy.com</b><span aria-hidden="true">↗</span></a></footer>
     </main>
     {(modal==='transaction'||modal==='account-from-transaction')&&<TransactionModal presetType={txPresetType} presetAccountId={txPresetAccount} transactions={transactions} currency={currency} accounts={accounts} goals={goals} debts={debts} recordDebtInstallment={recordDebtInstallment} defaultAccountId={defaultAccountId} gender={session?.user?.user_metadata?.gender||''} session={session} initial={editing} onClose={()=>{setModal(null);setEditing(null);setTxPresetAccount('');setTxPresetType('')}} onSave={submitTransaction} onMarkLent={hasFeature('debts')?markAsLent:null} friends={fr.accepted} onAddAccount={()=>setModal('account-from-transaction')}/>}
     {addMoneyGoal&&<GoalAddMoneyModal goal={addMoneyGoal} accounts={accounts} currency={currency} onClose={()=>setAddMoneyGoal(null)} onConfirm={opts=>addToGoal(addMoneyGoal,opts)}/>}
