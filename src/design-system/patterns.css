@@ -445,8 +445,8 @@
 @keyframes smxNudge{0%,100%{transform:none}25%,32%{transform:translateX(118px)}50%{transform:none}68%,75%{transform:translateX(-112px)}90%{transform:none}}
 @keyframes smxHintAp{0%,4%{opacity:0}14%,36%{opacity:1}48%,100%{opacity:0}}
 @keyframes smxHintDi{0%,52%{opacity:0}60%,78%{opacity:1}90%,100%{opacity:0}}
-.smx-swipe:has(>.smx-card.smx-hint)>.smx-bg.ap{animation:smxHintAp 2.6s ease-in-out .8s 2}
-.smx-swipe:has(>.smx-card.smx-hint)>.smx-bg.di{animation:smxHintDi 2.6s ease-in-out .8s 2}
+.smx-swipe:has(>.smx-card.smx-hint)>.smx-bg.ap{animation:smxHintAp 2.6s ease-in-out .8s 1}
+.smx-swipe:has(>.smx-card.smx-hint)>.smx-bg.di{animation:smxHintDi 2.6s ease-in-out .8s 1}
 @media (prefers-reduced-motion:reduce){.smx-swipe:has(>.smx-card.smx-hint)>.smx-bg{animation:none}}
 
 /* ── Pocket Plus (user page + owner page) ─ panel, MetricCard, Tabs, cc-options, sms-pill ── */

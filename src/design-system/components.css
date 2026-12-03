@@ -874,7 +874,7 @@ body .btn.btn-sm{font-size:13px!important;min-height:34px!important}
 .smx-swipe.gone-r>.smx-card{transform:translateX(115%);opacity:0}
 .smx-swipe.gone-l>.smx-card{transform:translateX(-115%);opacity:0}
 .smx-tip{margin:0 0 10px;font-size:12px;color:var(--muted)}
-.smx-card.smx-hint{animation:smxNudge 2.6s ease-in-out .8s 2}
+.smx-card.smx-hint{animation:smxNudge 2.6s ease-in-out .8s 1}
 @keyframes smxNudge{0%,100%{transform:none}30%{transform:translateX(70px)}60%{transform:translateX(-50px)}}
 @media (prefers-reduced-motion:reduce){.smx-card.smx-hint{animation:none}.smx-swipe>.smx-card{transition:none}}
 
