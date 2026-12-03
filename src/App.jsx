@@ -181,7 +181,7 @@ function App(){
   // Send error messages people see to Admin → Logs (once per message per minute).
   const errLogged=useRef(new Map());
   const pageRef=useRef(page);pageRef.current=page;
-  const logError=useCallback((message,where)=>{if(!supabase||!message)return;const k=String(message).slice(0,200);const t=errLogged.current.get(k);if(t&&Date.now()-t<60000)return;errLogged.current.set(k,Date.now());supabase.rpc('log_event',{p_kind:'error',p_action:k.slice(0,120),p_detail:{message:k,where:where||'',page:pageRef.current||''}}).then(()=>{},()=>{});},[]);
+  const logError=useCallback((message,where)=>{if(!supabase||!message)return;const k=String(message).replace(/[0-9][0-9,.]*/g,'•••').replace(/[\w.%+-]+@[\w.-]+/g,'(email)').slice(0,200);const t=errLogged.current.get(k);if(t&&Date.now()-t<60000)return;errLogged.current.set(k,Date.now());supabase.rpc('log_event',{p_kind:'error',p_action:k.slice(0,120),p_detail:{message:k,where:where||'',page:pageRef.current||''}}).then(()=>{},()=>{});},[]);
   useEffect(()=>{if(toast&&/insufficient balance|error|failed|could not/i.test(toast))logError(toast,'message on screen');},[toast,logError]);
   useEffect(()=>{const onErr=e=>logError(e?.message||String(e?.error||'Script error'),'app crash');const onRej=e=>logError(e?.reason?.message||String(e?.reason||'Unhandled error'),'app crash');window.addEventListener('error',onErr);window.addEventListener('unhandledrejection',onRej);return()=>{window.removeEventListener('error',onErr);window.removeEventListener('unhandledrejection',onRej);};},[logError]);
   const [notificationToast,setNotificationToast] = useState(null);

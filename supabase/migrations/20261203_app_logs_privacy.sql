@@ -1,0 +1,3 @@
+-- Privacy (already applied): activity lines keep only the action and, for transactions, Income/Expense/Transfer.
+-- admin_logs() returns no amounts, names, merchants, SMS text or AI message text; error text has numbers and emails masked.
+-- See the applied version in the database: log_row_activity(), log_mask(), admin_logs().
