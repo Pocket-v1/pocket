@@ -1,0 +1,2 @@
+-- Applied: my_activity() lets each person read only their own activity (Account & profile → Recent activity).
+-- admin_logs() now returns only 'error' and 'ai'; admins no longer see other people's activity or Bank SMS.
