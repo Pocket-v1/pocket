@@ -3,7 +3,7 @@
 create table if not exists public.app_logs (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
-  user_id uuid references auth.users(id) on delete set null,
+  user_id uuid, -- no link to auth.users, so deleting a user never fails because of a log line
   kind text not null check (kind in ('activity','error')),
   action text not null,
   detail jsonb not null default '{}'::jsonb
@@ -41,14 +41,17 @@ begin
     when 'transactions' then 'transaction' when 'financial_accounts' then 'account'
     when 'debts' then 'debt' when 'budgets' then 'budget' when 'savings_goals' then 'goal'
     when 'recurring_payments' then 'bill' when 'loans_given' then 'loan' else tg_table_name end;
-  insert into public.app_logs(user_id, kind, action, detail) values (uid, 'activity',
-    lower(tg_op) || ' ' || what,
-    jsonb_strip_nulls(jsonb_build_object(
-      'id', r->>'id',
-      'name', coalesce(r->>'description', r->>'name', r->>'person', r->>'category'),
-      'type', r->>'type',
-      'amount', coalesce(r->>'amount', r->>'original_amount', r->>'target_amount'),
-      'date', coalesce(r->>'transaction_date', r->>'month'))));
+  begin
+    insert into public.app_logs(user_id, kind, action, detail) values (uid, 'activity',
+      lower(tg_op) || ' ' || what,
+      jsonb_strip_nulls(jsonb_build_object(
+        'id', r->>'id',
+        'name', coalesce(r->>'description', r->>'name', r->>'person', r->>'category'),
+        'type', r->>'type',
+        'amount', coalesce(r->>'amount', r->>'original_amount', r->>'target_amount'),
+        'date', coalesce(r->>'transaction_date', r->>'month'))));
+  exception when others then null; -- a log line must never block saving data
+  end;
   return null;
 end $$;
 revoke all on function public.log_row_activity() from public, anon, authenticated;
@@ -65,7 +68,8 @@ end $$;
 create or replace function public.log_signup()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.app_logs(user_id, kind, action, detail) values (new.id, 'activity', 'signed up', '{}'::jsonb);
+  begin insert into public.app_logs(user_id, kind, action, detail) values (new.id, 'activity', 'signed up', '{}'::jsonb);
+  exception when others then null; end;
   return null;
 end $$;
 revoke all on function public.log_signup() from public, anon, authenticated;
@@ -109,7 +113,7 @@ grant execute on function public.admin_logs(text,int,timestamptz,text) to authen
 create or replace function public.app_logs_prune()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if random() < 0.01 then delete from public.app_logs where created_at < now() - interval '90 days'; end if;
+  if random() < 0.01 then begin delete from public.app_logs where created_at < now() - interval '90 days'; exception when others then null; end; end if;
   return null;
 end $$;
 revoke all on function public.app_logs_prune() from public, anon, authenticated;
