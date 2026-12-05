@@ -768,7 +768,8 @@ body .btn.btn-sm{font-size:13px!important;min-height:34px!important}
 .smx-bal.ok{background:rgba(22,163,74,.12);color:#15803d}.smx-bal.bad{background:rgba(220,38,38,.1);color:#b91c1c}
 :root[data-theme="dark"] .smx-alert{color:#fbbf24}:root[data-theme="dark"] .smx-bal.ok{color:#4ade80}:root[data-theme="dark"] .smx-bal.bad{color:#f87171}
 .smx-edit .wide{grid-column:1/-1}.smx-splits{display:grid;gap:8px}
-.smx-split{display:grid;grid-template-columns:1fr 110px auto;gap:8px;align-items:center}
+.smx-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 110px auto;gap:8px;align-items:center}
+@media(max-width:520px){.smx-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.smx-split>input{grid-column:1/3;grid-row:2}}
 .smx-split select,.smx-split input{height:38px;border-radius:10px;border:1px solid var(--border,var(--ds-border));background:var(--surface,#fff);color:inherit;padding:0 10px;font:inherit;font-size:13.5px;min-width:0;width:100%;box-sizing:border-box}
 .smx-split-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.smx-split-foot small{text-transform:none;font-weight:700}.smx-split-foot .ok{color:#15803d}.smx-split-foot .bad{color:#dc2626}
 .smx-splitbtn{display:inline-flex;align-items:center;gap:5px;font-size:13px;grid-column:1/-1;justify-self:start}
