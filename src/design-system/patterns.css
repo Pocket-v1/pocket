@@ -1069,9 +1069,12 @@
 @media (max-width:600px){.activity-list{padding:0 4px 6px}.activity-row{padding:10px 8px;gap:10px}.activity-day-label{padding:12px 14px 4px}}
 
 /* Notifications: duplicate alert action, and the item you jumped to */
-.notification-item-wrap{display:flex;flex-direction:column}
-.notification-keep{align-self:flex-end;margin:-6px 12px 8px 0;border:0;background:none;padding:4px 6px;border-radius:8px;font:600 12px var(--ds-font-ui);color:var(--ds-text-muted);cursor:pointer}
-.notification-keep:hover{color:var(--ds-text);background:var(--ds-surface-hover,rgba(127,127,127,.08))}
+.notification-item-wrap{display:flex;flex-direction:column;border-bottom:1px solid var(--line,var(--ds-border))}
+:root[data-theme="dark"] .notification-item-wrap{border-color:var(--ds-border)}
+.notification-item-wrap>.notification-item{border-bottom:0}
+/* sits under the text, lined up with it: row padding 4px + icon 34px + gap 10px */
+.notification-keep{align-self:flex-start;margin:-4px 0 12px 48px;display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:1px solid var(--ds-border);border-radius:999px;background:transparent;font:600 12px/1 var(--ds-font-ui);color:var(--ds-text-muted);cursor:pointer}
+.notification-keep:hover{color:var(--ds-text);background:var(--ds-soft,rgba(127,127,127,.08))}
 .notification-keep:focus-visible{outline:2px solid var(--ds-brand);outline-offset:2px}
 [data-focus].is-focused{animation:focusFlash 2.4s ease-out;outline:2px solid var(--ds-brand,#3157f6);outline-offset:3px;border-radius:14px}
 tr[data-focus].is-focused{outline-offset:-2px}
