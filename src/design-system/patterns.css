@@ -1081,6 +1081,3 @@ tr[data-focus].is-focused{outline-offset:-2px}
 @keyframes focusFlash{0%,30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ds-brand,#3157f6) 22%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){[data-focus].is-focused{animation:none}}
 
-.income-sub-add{display:flex;gap:8px;margin-top:12px}
-.income-sub-add input{flex:1;min-width:0;height:36px;border:1px solid var(--ds-border);border-radius:10px;padding:0 12px;font:inherit;font-size:14px;background:var(--ds-surface,transparent);color:var(--ds-text)}
-.income-sub-add input:focus-visible{outline:2px solid var(--ds-brand);outline-offset:1px}

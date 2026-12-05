@@ -22,7 +22,7 @@ export const defaultIncomeCategories = ['Salary','Freelance','Business','Bonus',
 // One shared list everyone imports; the person's own list (Category → Income) replaces its contents in place.
 export const incomeCategories = [...defaultIncomeCategories];
 export const setIncomeCategoriesOverride = list => {
-  const items = (Array.isArray(list) ? list : []).map(x => typeof x === 'string' ? { name: x } : x).filter(x => String(x?.name || '').trim());
+  const items = (Array.isArray(list) ? list : []).map(x => typeof x === 'string' ? { name: x } : x).filter(x => String(x?.name || '').trim() && x.enabled !== false); // hidden ones are not offered
   const names = [...new Set(items.map(x => String(x.name).trim()))];
   incomeCategories.splice(0, incomeCategories.length, ...(names.length ? names : defaultIncomeCategories));
   // Subcategories saved with a category replace the defaults for that category.
