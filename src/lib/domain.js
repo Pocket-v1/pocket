@@ -12,7 +12,7 @@ const setExpenseCategoriesOverride = list => { expenseCategoriesOverride = Array
 const readExpenseCategories = () => { try { const saved=JSON.parse(null||'null'); return Array.isArray(saved)&&saved.length?saved.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()):null; } catch { return null; } };
 const getExpenseCategories = gender => { if(expenseCategoriesOverride) return expenseCategoriesOverride; const saved=readExpenseCategories(); return saved || [...new Set([...coreExpenseCategories,...(gender==='female'?womenExpenseCategories:gender==='male'?menExpenseCategories:[])])]; };
 const expenseCategories = getExpenseCategories('');
-import { incomeCategories } from './categories.js';
+import { incomeCategories, incomeSubcategories } from './categories.js';
 // Explicit timezone choices used by Account & Profile; avoids a runtime crash when opening the modal.
 const zones = ['Africa/Cairo','Africa/Casablanca','Africa/Johannesburg','Asia/Dubai','Asia/Riyadh','Asia/Kuwait','Asia/Qatar','Asia/Amman','Europe/London','Europe/Paris','Europe/Berlin','America/New_York','America/Chicago','America/Los_Angeles','Asia/Tokyo','Australia/Sydney'];
 const categories = [...new Set([...getExpenseCategories('female'),...getExpenseCategories('male'),...incomeCategories,'Transfer'])];
@@ -39,7 +39,7 @@ const categoryHierarchy = {
   'Car & Gear':['Car upgrades','Car accessories','Car detailing','Equipment'],
   'Other':['Other expense']
 };
-const incomeSubcategories = {'Salary':['Monthly salary','Commission','Overtime'],'Freelance':['Freelance project','Consulting','Contract work'],'Business':['Sales revenue','Business profit','Other business income'],'Bonus':['Performance bonus','Gift bonus','Other bonus'],'Investments':['Dividends','Interest','Investment return'],'Other income':['Refund','Cashback','Other income']};
+
 const uniqueOptions = values => [...new Map(values.filter(v=>typeof v==='string'&&v.trim()).map(v=>[v.trim().toLocaleLowerCase(),v.trim()])).values()];
 let customSubcategoriesOverride = {};
 const getCustomSubcategories = category => Array.isArray(customSubcategoriesOverride[category]) && customSubcategoriesOverride[category].length ? customSubcategoriesOverride[category] : null;

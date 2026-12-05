@@ -22,8 +22,11 @@ export const defaultIncomeCategories = ['Salary','Freelance','Business','Bonus',
 // One shared list everyone imports; the person's own list (Category → Income) replaces its contents in place.
 export const incomeCategories = [...defaultIncomeCategories];
 export const setIncomeCategoriesOverride = list => {
-  const names = (Array.isArray(list) ? list : []).map(x => String(typeof x === 'string' ? x : x?.name || '').trim()).filter(Boolean);
-  incomeCategories.splice(0, incomeCategories.length, ...(names.length ? [...new Set(names)] : defaultIncomeCategories));
+  const items = (Array.isArray(list) ? list : []).map(x => typeof x === 'string' ? { name: x } : x).filter(x => String(x?.name || '').trim());
+  const names = [...new Set(items.map(x => String(x.name).trim()))];
+  incomeCategories.splice(0, incomeCategories.length, ...(names.length ? names : defaultIncomeCategories));
+  // Subcategories saved with a category replace the defaults for that category.
+  items.forEach(x => { if (Array.isArray(x.subs)) incomeSubcategories[String(x.name).trim()] = x.subs.map(v => String(v).trim()).filter(Boolean); });
 };
 
 export const categories = [...new Set([...getExpenseCategories('female'),...getExpenseCategories('male'),...incomeCategories,'Transfer'])];
@@ -53,7 +56,8 @@ export const categoryHierarchy = {
   'Other':['Other expense']
 };
 
-export const incomeSubcategories = {'Salary':['Monthly salary','Commission','Overtime'],'Freelance':['Freelance project','Consulting','Contract work'],'Business':['Sales revenue','Business profit','Other business income'],'Bonus':['Performance bonus','Gift bonus','Other bonus'],'Investments':['Dividends','Interest','Investment return'],'Other income':['Refund','Cashback','Other income']};
+export const defaultIncomeSubcategories = {'Salary':['Monthly salary','Commission','Overtime'],'Freelance':['Freelance project','Consulting','Contract work'],'Business':['Sales revenue','Business profit','Other business income'],'Bonus':['Performance bonus','Gift bonus','Other bonus'],'Investments':['Dividends','Interest','Investment return'],'Other income':['Refund','Cashback','Other income']};
+export const incomeSubcategories = Object.fromEntries(Object.entries(defaultIncomeSubcategories).map(([k, v]) => [k, [...v]]));
 
 export const uniqueOptions = values => [...new Map(values.filter(v=>typeof v==='string'&&v.trim()).map(v=>[v.trim().toLocaleLowerCase(),v.trim()])).values()];
 

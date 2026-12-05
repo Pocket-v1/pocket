@@ -4,9 +4,9 @@ import { MetricCard } from '../../components/ui/MetricCard.jsx';
 import { Tabs } from '../../components/ui/Tabs.jsx';
 import { ModalShell } from '../../components/modals/ModalShell.jsx';
 import { Field } from '../../components/ui/Field.jsx';
-import { Layers, Pencil, Plus, Trash2 } from '../../lib/icons.jsx';
+import { Layers, Pencil, Plus, Tags, Trash2, X } from '../../lib/icons.jsx';
 import { ExpenseCategoriesPage } from './ExpenseCategoriesPage.jsx';
-import { defaultIncomeCategories, incomeCategories, setIncomeCategoriesOverride } from '../../lib/categories.js';
+import { defaultIncomeCategories, incomeCategories, incomeSubcategories, setIncomeCategoriesOverride } from '../../lib/categories.js';
 
 // Category page: one heading, two tabs. Expense keeps its own editor; Income is a simple list saved in user settings.
 export function CategoriesPage({ session, supabase }) {
@@ -18,7 +18,10 @@ export function CategoriesPage({ session, supabase }) {
 
 function IncomeCategories({ session, supabase, tabs }) {
   const uid = session?.user?.id;
-  const [list, setList] = useState([...incomeCategories]);
+  const snapshot = () => incomeCategories.map(name => ({ name, subs: [...(incomeSubcategories[name] || [])] }));
+  const [items, setItems] = useState(snapshot);
+  const list = items.map(x => x.name);
+  const [subDraft, setSubDraft] = useState({});
   const [modal, setModal] = useState(null); // {mode:'add'} | {mode:'edit', name} | {mode:'delete', name}
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
@@ -29,7 +32,7 @@ function IncomeCategories({ session, supabase, tabs }) {
     if (!supabase || !uid) return;
     supabase.from('user_settings').select('settings').eq('user_id', uid).maybeSingle().then(({ data }) => {
       const saved = data?.settings?.incomeCategories;
-      if (alive && Array.isArray(saved) && saved.length) { setIncomeCategoriesOverride(saved); setList([...incomeCategories]); }
+      if (alive && Array.isArray(saved) && saved.length) { setIncomeCategoriesOverride(saved); setItems(snapshot()); }
     }, () => {});
     return () => { alive = false; };
   }, [supabase, uid]);
@@ -43,7 +46,7 @@ function IncomeCategories({ session, supabase, tabs }) {
     const { error: e } = await supabase.from('user_settings').upsert({ user_id: uid, settings, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
     setBusy(false);
     if (e) { setError('Could not save. Check your connection and try again.'); return false; }
-    setIncomeCategoriesOverride(next); setList([...incomeCategories]); return true;
+    setIncomeCategoriesOverride(next); setItems(snapshot()); return true;
   };
 
   const v = name.trim();
@@ -51,10 +54,17 @@ function IncomeCategories({ session, supabase, tabs }) {
   const submit = async e => {
     e.preventDefault();
     if (!v || taken) return;
-    const next = modal.mode === 'add' ? [...list, v] : list.map(c => (c === modal.name ? v : c));
+    const next = modal.mode === 'add' ? [...items, { name: v, subs: [] }] : items.map(c => (c.name === modal.name ? { ...c, name: v } : c));
     if (await save(next)) setModal(null);
   };
-  const remove = async () => { if (await save(list.filter(c => c !== modal.name))) setModal(null); };
+  const remove = async () => { if (await save(items.filter(c => c.name !== modal.name))) setModal(null); };
+  const addSub = async cat => {
+    const v2 = String(subDraft[cat] || '').trim(); if (!v2) return;
+    const cur = items.find(c => c.name === cat);
+    if (cur.subs.some(x => x.toLowerCase() === v2.toLowerCase())) { setError(`“${v2}” is already under ${cat}.`); return; }
+    if (await save(items.map(c => (c.name === cat ? { ...c, subs: [...c.subs, v2] } : c)))) setSubDraft(o => ({ ...o, [cat]: '' }));
+  };
+  const removeSub = (cat, sub) => save(items.map(c => (c.name === cat ? { ...c, subs: c.subs.filter(x => x !== sub) } : c)));
   const isDefault = c => defaultIncomeCategories.some(d => d.toLowerCase() === c.toLowerCase());
 
   return <div className="category-admin-page">
@@ -64,9 +74,10 @@ function IncomeCategories({ session, supabase, tabs }) {
     {error && !modal && <div className="workspace-error" role="alert">{error}</div>}
     <div className="metric-grid metric-grid-2">
       <MetricCard label="Categories" value={list.length} icon={Layers} note="Used for income transactions" />
+      <MetricCard label="Subcategories" value={items.reduce((n, c) => n + c.subs.length, 0)} icon={Tags} tone="purple" note="Across all categories" />
     </div>
     <div className="category-admin-list">
-      {list.map(c => <section className="category-admin-card" key={c}>
+      {items.map(({ name: c, subs }) => <section className="category-admin-card" key={c}>
         <div className="category-admin-card-head">
           <div className="category-admin-title"><b>{c}</b>{isDefault(c) && <small className="small-muted">Default</small>}</div>
           <div className="row-actions">
@@ -74,6 +85,14 @@ function IncomeCategories({ session, supabase, tabs }) {
             <button type="button" className="icon-btn danger-hover" aria-label={`Delete ${c}`} disabled={list.length <= 1} onClick={() => { setModal({ mode: 'delete', name: c }); setError(''); }}><Trash2 size={15} /></button>
           </div>
         </div>
+        <div className="subcategory-chip-list">
+          {subs.map(sub => <span className="subcategory-chip" key={sub}>{sub}<button type="button" title="Delete subcategory" aria-label={`Delete ${sub}`} disabled={busy} onClick={() => removeSub(c, sub)}><X size={12} /></button></span>)}
+          {!subs.length && <span className="category-no-subcategories">No subcategories yet</span>}
+        </div>
+        <form className="income-sub-add" onSubmit={e => { e.preventDefault(); addSub(c); }}>
+          <input aria-label={`New subcategory for ${c}`} placeholder="New subcategory" maxLength={50} value={subDraft[c] || ''} onChange={e => setSubDraft(o => ({ ...o, [c]: e.target.value }))} />
+          <button type="submit" className="btn btn-secondary btn-sm" disabled={busy || !String(subDraft[c] || '').trim()}><Plus size={14} /> Add</button>
+        </form>
       </section>)}
     </div>
     {modal && modal.mode !== 'delete' && <ModalShell title={modal.mode === 'add' ? 'Add income category' : 'Rename category'} subtitle={modal.mode === 'add' ? 'It shows up when you add income.' : 'Past transactions keep their old name.'} onClose={() => setModal(null)}>
