@@ -1042,3 +1042,38 @@
   .logs-row>.sms-pill{grid-area:pill}.logs-main{grid-area:main}.logs-meta{grid-area:meta}
   .logs-main b,.logs-main small{white-space:normal}
 }
+
+/* Category → Income */
+.category-admin-title{display:flex;align-items:center;gap:10px;min-width:0}
+.category-admin-title b{font-size:15px;font-weight:700;color:var(--ds-text)}
+
+/* Recent activity (sidebar page) */
+.activity-panel{padding:0;overflow:hidden}
+.activity-loading{padding:16px;margin:0}
+.activity-panel .smi-empty{padding:28px 16px}
+.activity-day+.activity-day{border-top:1px solid var(--ds-border)}
+.activity-day-label{margin:0;padding:14px 20px 6px;font:700 12px/1.4 var(--ds-font-ui);color:var(--ds-text-muted)}
+.activity-list{list-style:none;margin:0;padding:0 8px 8px}
+.activity-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 12px;border-radius:12px}
+.activity-row:hover{background:var(--ds-surface-hover,rgba(127,127,127,.06))}
+.activity-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--ds-surface-muted,rgba(127,127,127,.1));color:var(--ds-text-muted)}
+.activity-ic.is-on{background:var(--ds-success-soft,#e3f6ee);color:var(--ds-success,#187d55)}
+.activity-ic.is-bad{background:var(--ds-danger-soft,#fde8e8);color:var(--ds-danger,#c0392b)}
+.activity-ic.is-edit{background:var(--ds-brand-soft,#eaf0ff);color:var(--ds-brand,#3157f6)}
+.activity-main{min-width:0;display:flex;flex-direction:column;gap:3px;padding-top:1px}
+.activity-title{margin:0;font-size:14px;line-height:1.45;color:var(--ds-text)}
+.activity-title b{font-weight:700}
+.activity-bits{margin:0;font-size:13px;color:var(--ds-text-muted);font-variant-numeric:tabular-nums}
+.activity-changed{margin:0;font-size:12.5px;color:var(--ds-brand,#3157f6)}
+.activity-time{font-size:12.5px;color:var(--ds-text-muted);white-space:nowrap;padding-top:2px;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.activity-list{padding:0 4px 6px}.activity-row{padding:10px 8px;gap:10px}.activity-day-label{padding:12px 14px 4px}}
+
+/* Notifications: duplicate alert action, and the item you jumped to */
+.notification-item-wrap{display:flex;flex-direction:column}
+.notification-keep{align-self:flex-end;margin:-6px 12px 8px 0;border:0;background:none;padding:4px 6px;border-radius:8px;font:600 12px var(--ds-font-ui);color:var(--ds-text-muted);cursor:pointer}
+.notification-keep:hover{color:var(--ds-text);background:var(--ds-surface-hover,rgba(127,127,127,.08))}
+.notification-keep:focus-visible{outline:2px solid var(--ds-brand);outline-offset:2px}
+[data-focus].is-focused{animation:focusFlash 2.4s ease-out;outline:2px solid var(--ds-brand,#3157f6);outline-offset:3px;border-radius:14px}
+tr[data-focus].is-focused{outline-offset:-2px}
+@keyframes focusFlash{0%,30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ds-brand,#3157f6) 22%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){[data-focus].is-focused{animation:none}}

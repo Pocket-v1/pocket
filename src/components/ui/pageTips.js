@@ -12,7 +12,7 @@ export const PAGE_TIPS = {
   'Reports & insights': ['See where your money went and how it changed over time.', 'Compare months to spot habits you want to change.'],
   'Insights & reports': ['See where your money went and how it changed over time.', 'Compare months to spot habits you want to change.'],
   'Insights & forecast': ['Forecast shows where your balance is heading this month.', 'Use it to decide if you can afford something now.'],
-  'Expense categories': ['Create the categories that match how you spend.', 'Hide the ones you do not use instead of deleting them.'],
+  'Expense categories': ['Expense and Income each have their own tab.', 'Hide the expense categories you do not use instead of deleting them.'],
 };
 export const TOUR_STEPS = [
   { title: 'Welcome to Pocket', text: 'A quick look at where things are. It takes 30 seconds.' },

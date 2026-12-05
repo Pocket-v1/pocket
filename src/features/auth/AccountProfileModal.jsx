@@ -1,6 +1,5 @@
-import { Check, History, LoaderCircle, LockKeyhole, Mail, SlidersHorizontal, UserRound } from '../../lib/icons.jsx';
-import { useEffect, useState } from 'react';
-import { activityLine, logWhen } from '../../lib/activityLog.js';
+import { Check, LoaderCircle, LockKeyhole, Mail, SlidersHorizontal, UserRound } from '../../lib/icons.jsx';
+import { useState } from 'react';
 import { ModalShell } from '../../components/modals/ModalShell.jsx';
 import { Field } from '../../components/ui/Field.jsx';
 import { UsernameStatus } from '../../components/ui/UsernameStatus.jsx';
@@ -9,8 +8,6 @@ import { zones } from '../../lib/format.js';
 
 export function AccountProfileModal(p){
  const {onClose,sendEmailVerification,addAccountEmail,openAvatarPicker,session,saveProfile,profileSaving,profileName,gender='prefer_not_to_say',currency,timezone,profileAvatar,username:curUser='',supabase}=p;
- const [acts,setActs]=useState(null);const [showAll,setShowAll]=useState(false);
- useEffect(()=>{let alive=true;if(!supabase){setActs([]);return;}supabase.rpc('my_activity',{p_limit:30}).then(({data,error})=>{if(alive)setActs(error?[]:(data||[]));},()=>{if(alive)setActs([]);});return()=>{alive=false};},[supabase]);
  const [uname,setUname]=useState(curUser||'');const [unSt,setUnSt]=useState('idle');const unChanged=uname.trim().toLowerCase()===String(curUser||'').toLowerCase();
  const [name,setName]=useState(profileName||'');const [userGender,setUserGender]=useState(['female','male','prefer_not_to_say'].includes(String(gender).toLowerCase())?String(gender).toLowerCase():'prefer_not_to_say');const [curr,setCurr]=useState(currency);const [zone,setZone]=useState(timezone);
  const accEmail=session?.user?.email||'';const hasEmail=Boolean(accEmail)&&!accEmail.endsWith('@users.pocket.local');const verified=hasEmail&&Boolean(session?.user?.email_confirmed_at);
@@ -28,9 +25,6 @@ export function AccountProfileModal(p){
      {hasEmail&&!verified&&<div className="email-status-row"><span className="small-muted">Verify your email so you can recover your account.</span><button type="button" className="btn btn-secondary btn-sm" disabled={mailBusy} onClick={async()=>{setMailBusy(true);await sendEmailVerification?.();setMailBusy(false);}}>{mailBusy?<LoaderCircle size={14} className="spin"/>:<Mail size={14}/>} Send verification email</button></div>}
      {!hasEmail&&<div className="email-add-row"><input type="email" autoComplete="email" value={newEmail} onChange={e=>setNewEmail(e.target.value)} placeholder="you@example.com" aria-label="Email address"/><button type="button" className="btn btn-primary btn-sm" disabled={mailBusy||!newEmail.trim()} onClick={async()=>{setMailBusy(true);const ok=await addAccountEmail?.(newEmail);setMailBusy(false);if(ok)setNewEmail('');}}>{mailBusy?<LoaderCircle size={14} className="spin"/>:<Mail size={14}/>} Add email</button></div>}</div></section>
    <section className="profile-settings-card"><div className="profile-section-heading"><span className="profile-section-icon"><SlidersHorizontal size={17}/></span><div><h3>Regional preferences</h3><p>Set the currency and time zone used by Pocket.</p></div></div><div className="profile-fields-row"><Field label="Currency"><select value={curr} onChange={e=>setCurr(e.target.value)}>{['EGP','USD','EUR','GBP','SAR','AED','CAD','AUD'].map(c=><option key={c} value={c}>{c} — {({EGP:'Egyptian Pound',USD:'US Dollar',EUR:'Euro',GBP:'British Pound',SAR:'Saudi Riyal',AED:'UAE Dirham',CAD:'Canadian Dollar',AUD:'Australian Dollar'})[c]}</option>)}</select></Field><Field label="Time zone"><select value={zone} onChange={e=>setZone(e.target.value)}>{Array.from(new Set([zone,'Africa/Cairo','UTC',...zones])).map(z=><option key={z} value={z}>{z}</option>)}</select></Field></div></section>
-   <section className="profile-settings-card"><div className="profile-section-heading"><span className="profile-section-icon"><History size={17}/></span><div><h3>Recent activity</h3><p>What you added, changed or deleted, and when you signed in. Only you can see this.</p></div></div>
-    {acts===null?<p className="small-muted">Loading…</p>:!acts.length?<p className="small-muted">Nothing yet. Your changes show up here.</p>:<><ul className="logs-list logs-list-compact">{(showAll?acts:acts.slice(0,6)).map((r,i)=>{const l=activityLine(r.action,r.detail);return <li className="logs-row" key={`${r.at}-${i}`}><span className={`sms-pill ${l.tone}`}>{l.tag}</span><div className="logs-main"><b>{l.title}</b></div><div className="logs-meta"><small>{logWhen(r.at)}</small></div></li>;})}</ul>{acts.length>6&&<button type="button" className="select-lite logs-more-link" onClick={()=>setShowAll(v=>!v)}>{showAll?'Show less':`Show all ${acts.length}`}</button>}</>}
-   </section>
    <div className="profile-settings-footer"><span className="small-muted"><LockKeyhole size={13}/> Your profile details are kept with your account.</span><div className="modal-actions"><button type="button" className="btn btn-secondary" onClick={onClose}>Cancel</button><button className="btn btn-primary" type="submit" disabled={profileSaving}>{profileSaving?<><LoaderCircle size={15} className="spin"/> Saving…</>:'Save changes'}</button></div></div>
   </form></ModalShell>
 }

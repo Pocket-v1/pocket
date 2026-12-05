@@ -1,0 +1,92 @@
+import { useEffect, useState } from 'react';
+import { PageHeading } from '../../components/ui/PageHeading.jsx';
+import { MetricCard } from '../../components/ui/MetricCard.jsx';
+import { Tabs } from '../../components/ui/Tabs.jsx';
+import { ModalShell } from '../../components/modals/ModalShell.jsx';
+import { Field } from '../../components/ui/Field.jsx';
+import { Layers, Pencil, Plus, Trash2 } from '../../lib/icons.jsx';
+import { ExpenseCategoriesPage } from './ExpenseCategoriesPage.jsx';
+import { defaultIncomeCategories, incomeCategories, setIncomeCategoriesOverride } from '../../lib/categories.js';
+
+// Category page: one heading, two tabs. Expense keeps its own editor; Income is a simple list saved in user settings.
+export function CategoriesPage({ session, supabase }) {
+  const [tab, setTab] = useState('expense');
+  const tabs = <Tabs label="Category type" value={tab} onChange={setTab} items={[{ key: 'expense', label: 'Expense' }, { key: 'income', label: 'Income' }]} />;
+  if (tab === 'expense') return <ExpenseCategoriesPage session={session} supabase={supabase} title="Category" tabs={tabs} />;
+  return <IncomeCategories session={session} supabase={supabase} tabs={tabs} />;
+}
+
+function IncomeCategories({ session, supabase, tabs }) {
+  const uid = session?.user?.id;
+  const [list, setList] = useState([...incomeCategories]);
+  const [modal, setModal] = useState(null); // {mode:'add'} | {mode:'edit', name} | {mode:'delete', name}
+  const [name, setName] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let alive = true;
+    if (!supabase || !uid) return;
+    supabase.from('user_settings').select('settings').eq('user_id', uid).maybeSingle().then(({ data }) => {
+      const saved = data?.settings?.incomeCategories;
+      if (alive && Array.isArray(saved) && saved.length) { setIncomeCategoriesOverride(saved); setList([...incomeCategories]); }
+    }, () => {});
+    return () => { alive = false; };
+  }, [supabase, uid]);
+
+  const save = async next => {
+    if (!supabase || !uid) { setError('Sign in to save categories.'); return false; }
+    setBusy(true); setError('');
+    const { data: row, error: readErr } = await supabase.from('user_settings').select('settings').eq('user_id', uid).maybeSingle();
+    if (readErr) { setBusy(false); setError('Could not save. Check your connection and try again.'); return false; }
+    const settings = { ...(row?.settings && typeof row.settings === 'object' ? row.settings : {}), incomeCategories: next };
+    const { error: e } = await supabase.from('user_settings').upsert({ user_id: uid, settings, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+    setBusy(false);
+    if (e) { setError('Could not save. Check your connection and try again.'); return false; }
+    setIncomeCategoriesOverride(next); setList([...incomeCategories]); return true;
+  };
+
+  const v = name.trim();
+  const taken = v && list.some(c => c.toLowerCase() === v.toLowerCase() && !(modal?.mode === 'edit' && modal.name.toLowerCase() === v.toLowerCase()));
+  const submit = async e => {
+    e.preventDefault();
+    if (!v || taken) return;
+    const next = modal.mode === 'add' ? [...list, v] : list.map(c => (c === modal.name ? v : c));
+    if (await save(next)) setModal(null);
+  };
+  const remove = async () => { if (await save(list.filter(c => c !== modal.name))) setModal(null); };
+  const isDefault = c => defaultIncomeCategories.some(d => d.toLowerCase() === c.toLowerCase());
+
+  return <div className="category-admin-page">
+    <PageHeading eyebrow="ADMINISTRATION" title="Category" subtitle="Manage the income categories used across Pocket."
+      actions={<button className="btn btn-primary" onClick={() => { setModal({ mode: 'add' }); setName(''); setError(''); }}><Plus size={16} /> Add category</button>} />
+    {tabs}
+    {error && !modal && <div className="workspace-error" role="alert">{error}</div>}
+    <div className="metric-grid metric-grid-2">
+      <MetricCard label="Categories" value={list.length} icon={Layers} note="Used for income transactions" />
+    </div>
+    <div className="category-admin-list">
+      {list.map(c => <section className="category-admin-card" key={c}>
+        <div className="category-admin-card-head">
+          <div className="category-admin-title"><b>{c}</b>{isDefault(c) && <small className="small-muted">Default</small>}</div>
+          <div className="row-actions">
+            <button type="button" className="icon-btn" aria-label={`Rename ${c}`} onClick={() => { setModal({ mode: 'edit', name: c }); setName(c); setError(''); }}><Pencil size={15} /></button>
+            <button type="button" className="icon-btn danger-hover" aria-label={`Delete ${c}`} disabled={list.length <= 1} onClick={() => { setModal({ mode: 'delete', name: c }); setError(''); }}><Trash2 size={15} /></button>
+          </div>
+        </div>
+      </section>)}
+    </div>
+    {modal && modal.mode !== 'delete' && <ModalShell title={modal.mode === 'add' ? 'Add income category' : 'Rename category'} subtitle={modal.mode === 'add' ? 'It shows up when you add income.' : 'Past transactions keep their old name.'} onClose={() => setModal(null)}>
+      <form className="auth-form" onSubmit={submit}>
+        <Field label="Category name"><input autoFocus value={name} onChange={e => setName(e.target.value)} maxLength={50} placeholder="e.g. Rent income" /></Field>
+        {taken && <p className="category-wizard-error">“{v}” already exists.</p>}
+        {error && <div className="workspace-error" role="alert">{error}</div>}
+        <div className="modal-actions"><button type="button" className="btn btn-secondary" onClick={() => setModal(null)}>Cancel</button><button className="btn btn-primary" type="submit" disabled={!v || taken || busy}>{busy ? 'Saving…' : modal.mode === 'add' ? 'Add category' : 'Save'}</button></div>
+      </form>
+    </ModalShell>}
+    {modal?.mode === 'delete' && <ModalShell title={`Delete “${modal.name}”?`} subtitle="Past transactions keep this name. It just won’t show when you add new income." onClose={() => setModal(null)}>
+      {error && <div className="workspace-error" role="alert">{error}</div>}
+      <div className="modal-actions"><button type="button" className="btn btn-secondary" onClick={() => setModal(null)}>Cancel</button><button type="button" className="btn btn-danger" disabled={busy} onClick={remove}>{busy ? 'Deleting…' : 'Delete category'}</button></div>
+    </ModalShell>}
+  </div>;
+}

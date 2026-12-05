@@ -1,0 +1,2 @@
+-- Applied: log_row_activity() keeps details again (name, type, category, amount, old amount, date, account, which fields changed)
+-- because activity is only shown to its owner through my_activity(p_limit, p_before, p_op). Edits that change nothing visible are skipped.

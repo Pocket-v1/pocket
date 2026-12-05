@@ -18,7 +18,13 @@ export const getExpenseCategories = gender => { if(expenseCategoriesOverride) re
 
 export const expenseCategories = getExpenseCategories('');
 
-export const incomeCategories = ['Salary','Freelance','Business','Bonus','Investments','Other income'];
+export const defaultIncomeCategories = ['Salary','Freelance','Business','Bonus','Investments','Other income'];
+// One shared list everyone imports; the person's own list (Category → Income) replaces its contents in place.
+export const incomeCategories = [...defaultIncomeCategories];
+export const setIncomeCategoriesOverride = list => {
+  const names = (Array.isArray(list) ? list : []).map(x => String(typeof x === 'string' ? x : x?.name || '').trim()).filter(Boolean);
+  incomeCategories.splice(0, incomeCategories.length, ...(names.length ? [...new Set(names)] : defaultIncomeCategories));
+};
 
 export const categories = [...new Set([...getExpenseCategories('female'),...getExpenseCategories('male'),...incomeCategories,'Transfer'])];
 
