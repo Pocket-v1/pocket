@@ -856,7 +856,7 @@ body .btn.btn-sm{font-size:13px!important;min-height:34px!important}
 .sms-conn::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.6}
 .sms-conn.on{color:var(--ds-success);background:color-mix(in srgb,var(--ds-success) 12%,transparent)}.sms-conn.on::before{opacity:1}
 .sms-sub{margin-bottom:12px}
-.smx-quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.smx-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:10px 0}
 .smx-quick label{display:flex;flex-direction:column;gap:4px;min-width:0}.smx-quick select{width:100%;min-width:0}
 @media(max-width:520px){.smx-quick{grid-template-columns:1fr}}
 .sms-wait{display:flex;align-items:center;gap:8px;margin:14px 0 4px;padding:11px 14px;border-radius:12px;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}

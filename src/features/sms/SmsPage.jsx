@@ -6,7 +6,7 @@ import { ArrowLeftRight, BarChart3, Check, ChevronDown, Copy, Inbox, History, Me
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Field } from '../../components/ui/Field.jsx';
 import { PageHeading } from '../../components/ui/PageHeading.jsx';
-import { getExpenseCategories, incomeCategories } from '../../lib/categories.js';
+import { getExpenseCategories, getSubcategories, incomeCategories } from '../../lib/categories.js';
 import { localISODate } from '../../lib/format.js';
 import { isGoalsAccount } from '../../lib/features.js';
 import { accountFlows, money } from '../../lib/credit.js';
@@ -72,7 +72,7 @@ function AccountConfig({ account, cfg, userId, supabase, onSaved, setToast, open
 const ago = d => { if (!d) return 'No SMS yet'; const m = Math.round((Date.now() - new Date(d).getTime()) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
 const mapPending = (x, cfgs, memo) => {
   const cfg = x.account_id ? cfgs.find(k => k.account_id === x.account_id) : matchAccount(cfgs, x.sender, findLast4(normalizeDigits(x.body)));
-  return { ...x, account_id: x.account_id || cfg?.account_id || null, _type: x.txn_type || 'Expense', _amount: x.amount ?? '', _cat: x.category || memo[String(x.merchant || '').trim().toLowerCase()] || cfg?.default_category || '', _desc: x.merchant || '', _acc: x.account_id || cfg?.account_id || '' };
+  return { ...x, account_id: x.account_id || cfg?.account_id || null, _type: x.txn_type || 'Expense', _amount: x.amount ?? '', _cat: x.category || memo[String(x.merchant || '').trim().toLowerCase()] || cfg?.default_category || '', _sub: x.subcategory || '', _desc: x.merchant || '', _acc: x.account_id || cfg?.account_id || '' };
 };
 const isNoise = x => x.amount == null && !x.txn_type;
 
@@ -86,7 +86,7 @@ function SmsCard({ first = false, payTargets = [], conf, sug, onAutoRule, xfer, 
   const splits = x._splits || null;
   const splitSum = splits ? splits.reduce((n, r) => n + (Number(r.amount) || 0), 0) : 0;
   const remain = amt - splitSum;
-  const startEdit = () => { patch(x.id, { _snap: { _type: x._type, _amount: x._amount, _acc: x._acc, _cat: x._cat, _desc: x._desc, _excl: !!x._excl, _splits: x._splits || null, _to: x._to || '', _pay: x._pay || '' } }); setEditing(x.id, true); };
+  const startEdit = () => { patch(x.id, { _snap: { _type: x._type, _amount: x._amount, _acc: x._acc, _cat: x._cat, _sub: x._sub || '', _desc: x._desc, _excl: !!x._excl, _splits: x._splits || null, _to: x._to || '', _pay: x._pay || '' } }); setEditing(x.id, true); };
   const cancelEdit = () => { if (x._snap) patch(x.id, { ...x._snap, _snap: null }); setEditing(x.id, false); };
   const setSplit = (i, k, v) => patch(x.id, { _splits: splits.map((r, j) => j === i ? { ...r, [k]: v } : r) });
   const [dx, setDx] = useState(0);
@@ -108,13 +108,14 @@ function SmsCard({ first = false, payTargets = [], conf, sug, onAutoRule, xfer, 
       {conf && <span className={`smx-conf ${conf.level}`} title={conf.why.join(' · ')}>{conf.level === 'sure' ? '✓ Sure' : '! Check this'}</span>}
     </div>
     <div className="smx-hero"><div className={`smx-big ${isIn ? 'in' : 'out'}`}>{amt > 0 ? (cur ? `${isIn ? '+' : '−'}${cur} ${amt}` : `${isIn ? '+' : '−'}${fmt(amt)}`) : 'No amount'}</div>{x._desc && <b className="smx-title">{x._desc}</b>}</div>
-    {!editing ? <div className="smx-quick"><label><small>Account</small><select value={x._acc} onChange={e => patch(x.id, { _acc: e.target.value })}><option value="">Choose…</option>{usable.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>{x._type === 'Transfer' ? <label><small>To account</small><select value={x._to || ''} onChange={e => patch(x.id, { _to: e.target.value })}><option value="">Choose…</option>{usable.filter(a => String(a.id) !== String(x._acc)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label> : splits ? <span className="smx-chip">Split in {splits.length}</span> : <label><small>Category</small><select value={x._cat} onChange={e => patch(x.id, { _cat: e.target.value })}><option value="">{isIn ? 'Other income' : 'Other'}</option>{cats.map(c => <option key={c}>{c}</option>)}</select></label>}</div> : <div className="form-grid smx-edit">
-      <Field label="Type"><select value={x._type} onChange={e => patch(x.id, { _type: e.target.value, _cat: '', _splits: null, _to: '', _pay: '' })}><option>Expense</option><option>Income</option><option>Transfer</option></select></Field>
+    {!editing ? <div className="smx-quick"><label><small>Account</small><select value={x._acc} onChange={e => patch(x.id, { _acc: e.target.value })}><option value="">Choose…</option>{usable.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>{x._type === 'Transfer' ? <label><small>To account</small><select value={x._to || ''} onChange={e => patch(x.id, { _to: e.target.value })}><option value="">Choose…</option>{usable.filter(a => String(a.id) !== String(x._acc)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label> : splits ? <span className="smx-chip">Split in {splits.length}</span> : <label><small>Category</small><select value={x._cat} onChange={e => patch(x.id, { _cat: e.target.value, _sub: '' })}><option value="">{isIn ? 'Other income' : 'Other'}</option>{cats.map(c => <option key={c}>{c}</option>)}</select></label>}{x._type !== 'Transfer' && !splits && <label><small>Subcategory</small><select value={x._sub || ''} onChange={e => patch(x.id, { _sub: e.target.value })}><option value="">None</option>{getSubcategories(x._type, x._cat || (isIn ? 'Other income' : 'Other')).map(c => <option key={c}>{c}</option>)}</select></label>}</div> : <div className="form-grid smx-edit">
+      <Field label="Type"><select value={x._type} onChange={e => patch(x.id, { _type: e.target.value, _cat: '', _sub: '', _splits: null, _to: '', _pay: '' })}><option>Expense</option><option>Income</option><option>Transfer</option></select></Field>
       <Field label={`Amount (${currency})`}><input inputMode="decimal" value={x._amount} onChange={e => patch(x.id, { _amount: e.target.value })} /></Field>
       <Field label="Account"><select value={x._acc} onChange={e => patch(x.id, { _acc: e.target.value })}><option value="">Choose…</option>{usable.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></Field>
       {x._type === 'Expense' && payTargets.length > 0 && <Field label="Use it to pay" wide><select value={x._pay || ''} onChange={e => patch(x.id, { _pay: e.target.value })}><option value="">Just an expense</option>{payTargets.some(t => t.kind === 'debt') && <optgroup label="Debts and installments">{payTargets.filter(t => t.kind === 'debt').map(t => <option key={t.key} value={t.key}>{t.label}</option>)}</optgroup>}{payTargets.some(t => t.kind === 'bill') && <optgroup label="Bills and subscriptions">{payTargets.filter(t => t.kind === 'bill').map(t => <option key={t.key} value={t.key}>{t.label}</option>)}</optgroup>}</select></Field>}
       {x._type === 'Transfer' && <Field label="To account"><select value={x._to || ''} onChange={e => patch(x.id, { _to: e.target.value })}><option value="">Choose…</option>{usable.filter(a => String(a.id) !== String(x._acc)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></Field>}
-      {!splits && x._type !== 'Transfer' && <Field label="Category"><select value={x._cat} onChange={e => patch(x.id, { _cat: e.target.value })}><option value="">{isIn ? 'Other income' : 'Other'}</option>{cats.map(c => <option key={c}>{c}</option>)}</select></Field>}
+      {!splits && x._type !== 'Transfer' && <Field label="Category"><select value={x._cat} onChange={e => patch(x.id, { _cat: e.target.value, _sub: '' })}><option value="">{isIn ? 'Other income' : 'Other'}</option>{cats.map(c => <option key={c}>{c}</option>)}</select></Field>}
+      {!splits && x._type !== 'Transfer' && <Field label="Subcategory"><select value={x._sub || ''} onChange={e => patch(x.id, { _sub: e.target.value })}><option value="">None</option>{getSubcategories(x._type, x._cat || (isIn ? 'Other income' : 'Other')).map(c => <option key={c}>{c}</option>)}</select></Field>}
       <Field label="Description" wide><input value={x._desc} onChange={e => patch(x.id, { _desc: e.target.value })} placeholder="Where was it?" /></Field>
       {x._type !== 'Transfer' && <div className="field field-wide"><Toggle compact label="Leave out of totals" hint="Money passing through, like a transfer that came back." checked={!!x._excl} onChange={v => patch(x.id, { _excl: v })} /></div>}
       {splits && <div className="smx-splits wide">{splits.map((r, i) => <div className="smx-split" key={i}><select value={r.cat} onChange={e => setSplit(i, 'cat', e.target.value)} aria-label="Category"><option value="">{isIn ? 'Other income' : 'Other'}</option>{cats.map(c => <option key={c}>{c}</option>)}</select><input inputMode="decimal" value={r.amount} onChange={e => setSplit(i, 'amount', e.target.value)} placeholder="Amount" aria-label="Part amount" /><button type="button" className="icon-btn" aria-label="Remove part" onClick={() => patch(x.id, { _splits: splits.length > 2 ? splits.filter((_, j) => j !== i) : null })}><Trash2 size={15} /></button></div>)}
@@ -306,11 +307,11 @@ export function SmsPage({ focusAccount = null, onFocusDone, debts = [], recurrin
       return true;
     }
     const label0 = x._desc || (x.sender ? `SMS · ${x.sender}` : 'Bank SMS');
-    const list = parts ? parts.map((r, i) => ({ cat: r.cat || (x._type === 'Income' ? 'Other income' : 'Other'), amount: conv(r.amount), label: `${label0} (${i + 1}/${parts.length})` })) : [{ cat: x._cat || (x._type === 'Income' ? 'Other income' : 'Other'), amount: conv(amount), label: label0 }];
+    const list = parts ? parts.map((r, i) => ({ cat: r.cat || (x._type === 'Income' ? 'Other income' : 'Other'), amount: conv(r.amount), label: `${label0} (${i + 1}/${parts.length})` })) : [{ cat: x._cat || (x._type === 'Income' ? 'Other income' : 'Other'), sub: x._sub || null, amount: conv(amount), label: label0 }];
     const note = `From bank SMS: ${x.body}${cur ? ` | Original ${cur} ${amount} @ ${rate}` : ''}`.slice(0, 500);
     const ids = [];
     for (const part of list) {
-      const saved = await onApprove({ exclude_from_totals: x._type !== 'Transfer' && !!x._excl, transaction_date: localISODate(new Date(x.received_at)), type: x._type, category: part.cat, subcategory: null, description: part.label, amount: part.amount, need_want: x._type === 'Expense' ? defaultNeedWant(part.cat, part.sub) : null, fixed_variable: 'Variable', payment_method: acc?.name || 'Unassigned', account_id: x._acc, to_account_id: null, goal_id: null, debt_id: null, recurring: false, notes: note });
+      const saved = await onApprove({ exclude_from_totals: x._type !== 'Transfer' && !!x._excl, transaction_date: localISODate(new Date(x.received_at)), type: x._type, category: part.cat, subcategory: part.sub || null, description: part.label, amount: part.amount, need_want: x._type === 'Expense' ? defaultNeedWant(part.cat, part.sub) : null, fixed_variable: 'Variable', payment_method: acc?.name || 'Unassigned', account_id: x._acc, to_account_id: null, goal_id: null, debt_id: null, recurring: false, notes: note });
       if (!saved) { if (ids.length && onUndoTx) await onUndoTx(ids); return false; }
       ids.push(saved.id);
     }
