@@ -9,10 +9,13 @@ export const CATEGORY_ICONS_EVENT = EVT;
 export const iconKey = (name, parent) => parent ? `${parent}::${name}` : String(name || '');
 
 const RULES = [
+  // income first, so words like "business" or "refund" are not read as bus or fun
+  [/salary|wage|payroll|commission|overtime/, 'ph:Briefcase'], [/freelance|consult|contract work/, 'ph:Laptop'], [/business|sales revenue|profit/, 'ph:Buildings'], [/bonus/, 'ph:Confetti'],
+  [/invest|dividend|interest/, 'ph:ChartLineUp'], [/refund/, 'ph:Receipt'], [/cashback/, 'ph:Coins'], [/other income/, 'ph:Money'],
   [/housing|home|house|rent|mortgage/, 'ph:House'], [/grocer|supermarket/, 'ph:ShoppingCart'], [/food|dining|restaurant|meal|cafe|coffee/, 'ph:Hamburger'],
-  [/transport|taxi|uber|metro|bus/, 'ph:Bus'], [/fuel|petrol|gas station/, 'ph:GasPump'], [/car|vehicle|auto|parking|gear/, 'ph:Car'],
+  [/transport|taxi|uber|metro|\bbus\b/, 'ph:Bus'], [/fuel|petrol|gas station/, 'ph:GasPump'], [/car|vehicle|auto|parking|gear/, 'ph:Car'],
   [/bill|util|electric|water|internet|wifi/, 'ph:Lightbulb'], [/phone|mobile|recharge/, 'ph:DeviceMobile'], [/health|medic|pharm|doctor|clinic|dental/, 'ph:Stethoscope'],
-  [/shop|cloth|fashion|style|accessor/, 'ph:ShoppingBag'], [/entertain|fun|leisure|cinema|movie|game/, 'ph:GameController'], [/educ|school|course|learn|book|tuition/, 'ph:GraduationCap'],
+  [/shop|cloth|fashion|style|accessor/, 'ph:ShoppingBag'], [/entertain|\bfun\b|leisure|cinema|movie|game/, 'ph:GameController'], [/educ|school|course|learn|book|tuition/, 'ph:GraduationCap'],
   [/travel|trip|holiday|vacation|flight|hotel/, 'ph:Airplane'], [/saving|invest|debt|loan/, 'ph:PiggyBank'], [/family|giving|charity|gift|donat/, 'ph:Gift'],
   [/beauty|skin|makeup/, 'ph:Sparkle'], [/hair|nail|salon/, 'ph:Scissors'], [/period|personal care|groom/, 'ph:Drop'], [/fit|sport|gym/, 'ph:Barbell'],
   [/pet|dog|cat/, 'ph:PawPrint'], [/insur/, 'ph:ShieldCheck'], [/subscr|netflix|spotify/, 'ph:Repeat'], [/tax|fee|fine/, 'ph:Receipt'], [/tech|laptop|electron/, 'ph:Laptop'],

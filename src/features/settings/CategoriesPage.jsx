@@ -6,6 +6,9 @@ import { ModalShell } from '../../components/modals/ModalShell.jsx';
 import { Field } from '../../components/ui/Field.jsx';
 import { Layers, Pencil, Plus, Tags, Trash2, X } from '../../lib/icons.jsx';
 import { ExpenseCategoriesPage } from './ExpenseCategoriesPage.jsx';
+import { CategoryIcon } from '../../components/ui/CategoryIcon.jsx';
+import { EmojiPicker } from '../../components/ui/EmojiPicker.jsx';
+import { getCategoryIcon, hasCustomIcon, renameCategoryIconKeys, saveCategoryIcon } from '../../lib/categoryIcons.js';
 import { defaultIncomeCategories, incomeCategories, incomeSubcategories, setIncomeCategoriesOverride } from '../../lib/categories.js';
 
 // Category page: one heading, two tabs. Expense keeps its own editor; Income is a simple list saved in user settings.
@@ -22,6 +25,10 @@ function IncomeCategories({ session, supabase, tabs }) {
   const [items, setItems] = useState(snapshot);
   const list = items.map(x => x.name);
   const [subDraft, setSubDraft] = useState({});
+  const [iconEdit, setIconEdit] = useState(null); // {name, parent}
+  const [iconDraft, setIconDraft] = useState('');
+  const iconKeyOf = x => (x.parent ? `${x.parent}::${x.name}` : x.name);
+  const saveIcon = async value => { if (supabase && uid) await saveCategoryIcon(supabase, uid, iconKeyOf(iconEdit), value); setIconEdit(null); };
   const [modal, setModal] = useState(null); // {mode:'add'} | {mode:'edit', name} | {mode:'delete', name}
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
@@ -55,7 +62,7 @@ function IncomeCategories({ session, supabase, tabs }) {
     e.preventDefault();
     if (!v || taken) return;
     const next = modal.mode === 'add' ? [...items, { name: v, subs: [] }] : items.map(c => (c.name === modal.name ? { ...c, name: v } : c));
-    if (await save(next)) setModal(null);
+    if (await save(next)) { if (modal.mode === 'edit' && modal.name !== v && supabase && uid) await renameCategoryIconKeys(supabase, uid, modal.name, v); setModal(null); }
   };
   const remove = async () => { if (await save(items.filter(c => c.name !== modal.name))) setModal(null); };
   const addSub = async cat => {
@@ -79,14 +86,14 @@ function IncomeCategories({ session, supabase, tabs }) {
     <div className="category-admin-list">
       {items.map(({ name: c, subs }) => <section className="category-admin-card" key={c}>
         <div className="category-admin-card-head">
-          <div className="category-admin-title"><b>{c}</b>{isDefault(c) && <small className="small-muted">Default</small>}</div>
+          <div className="category-enabled"><button type="button" className="category-icon-tile cat-icon-btn" title="Change icon" aria-label={`Change icon for ${c}`} onClick={() => { setIconEdit({ name: c, parent: null }); setIconDraft(getCategoryIcon(c)); }}><CategoryIcon name={c} size={24} /></button><span className="category-name-copy"><b>{c}</b><small>{subs.length} subcategor{subs.length === 1 ? 'y' : 'ies'}{isDefault(c) ? ' · Default' : ''}</small></span></div>
           <div className="row-actions">
             <button type="button" className="icon-btn" aria-label={`Rename ${c}`} onClick={() => { setModal({ mode: 'edit', name: c }); setName(c); setError(''); }}><Pencil size={15} /></button>
             <button type="button" className="icon-btn danger-hover" aria-label={`Delete ${c}`} disabled={list.length <= 1} onClick={() => { setModal({ mode: 'delete', name: c }); setError(''); }}><Trash2 size={15} /></button>
           </div>
         </div>
         <div className="subcategory-chip-list">
-          {subs.map(sub => <span className="subcategory-chip" key={sub}>{sub}<button type="button" title="Delete subcategory" aria-label={`Delete ${sub}`} disabled={busy} onClick={() => removeSub(c, sub)}><X size={12} /></button></span>)}
+          {subs.map(sub => <span className="subcategory-chip" key={sub}><button type="button" className="chip-icon" title="Change icon" aria-label={`Change icon for ${sub}`} onClick={() => { setIconEdit({ name: sub, parent: c }); setIconDraft(getCategoryIcon(sub, c)); }}><CategoryIcon name={sub} parent={c} size={15} /></button>{sub}<button type="button" title="Delete subcategory" aria-label={`Delete ${sub}`} disabled={busy} onClick={() => removeSub(c, sub)}><X size={12} /></button></span>)}
           {!subs.length && <span className="category-no-subcategories">No subcategories yet</span>}
         </div>
         <form className="income-sub-add" onSubmit={e => { e.preventDefault(); addSub(c); }}>
@@ -95,6 +102,14 @@ function IncomeCategories({ session, supabase, tabs }) {
         </form>
       </section>)}
     </div>
+    {iconEdit && <ModalShell title="Change icon" subtitle={iconEdit.parent ? `${iconEdit.parent} › ${iconEdit.name}` : iconEdit.name} onClose={() => setIconEdit(null)}>
+      <div><EmojiPicker value={iconDraft} onChange={setIconDraft} /></div>
+      <div className="modal-actions" style={{ marginTop: 16 }}>
+        {hasCustomIcon(iconEdit.name, iconEdit.parent) && <button type="button" className="btn btn-secondary" onClick={() => saveIcon('')}>Reset</button>}
+        <button type="button" className="btn btn-secondary" onClick={() => setIconEdit(null)}>Cancel</button>
+        <button type="button" className="btn btn-primary" onClick={() => saveIcon(iconDraft)}>Save icon</button>
+      </div>
+    </ModalShell>}
     {modal && modal.mode !== 'delete' && <ModalShell title={modal.mode === 'add' ? 'Add income category' : 'Rename category'} subtitle={modal.mode === 'add' ? 'It shows up when you add income.' : 'Past transactions keep their old name.'} onClose={() => setModal(null)}>
       <form className="auth-form" onSubmit={submit}>
         <Field label="Category name"><input autoFocus value={name} onChange={e => setName(e.target.value)} maxLength={50} placeholder="e.g. Rent income" /></Field>
