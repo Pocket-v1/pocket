@@ -1,10 +1,7 @@
 import { Check, Circle } from '../../lib/icons.jsx';
 
 export const passwordRules = pw => [
-  { key: 'len', label: 'At least 10 characters', ok: pw.length >= 10 },
-  { key: 'case', label: 'Upper and lower case letters', ok: /[a-z]/.test(pw) && /[A-Z]/.test(pw) },
-  { key: 'num', label: 'At least one number', ok: /\d/.test(pw) },
-  { key: 'sym', label: 'At least one symbol (! @ # $ …)', ok: /[^A-Za-z0-9]/.test(pw) },
+  { key: 'len', label: 'At least 8 characters', ok: pw.length >= 8 },
 ];
 export const passwordOk = pw => passwordRules(pw).every(r => r.ok);
 

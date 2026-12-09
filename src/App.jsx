@@ -201,10 +201,11 @@ function App(){
   const [accessRequestCounts,setAccessRequestCounts] = useState({total:0,pending:0});
   const [authEmail,setAuthEmail] = useState('');
   const [authMsg,setAuthMsg] = useState('');
-  const [authMode,setAuthMode] = useState('choice');
+  // New visitors (from the landing page, or never signed in on this device) start on Create account.
+  const [authMode,setAuthMode] = useState(()=>{try{const fromLanding=new URL(window.location.href).searchParams.get('from')==='landing';const seen=localStorage.getItem('pocket.hasSignedIn');return fromLanding||!seen?'signup':'choice';}catch{return 'choice'}});
   // Anonymous page and step counts for Vercel Analytics (no personal data).
   useEffect(()=>{try{const u=new URL(window.location.href);if(u.searchParams.get('from')==='landing'){trackStep('from-landing');u.searchParams.delete('from');window.history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch{/* ignore */}},[]);
-  useEffect(()=>{if(session)trackPage(page);},[page,session]);
+  useEffect(()=>{if(session){trackPage(page);try{localStorage.setItem('pocket.hasSignedIn','1')}catch{/* ignore */}}},[page,session]);
   useEffect(()=>{if(!session)trackAuthScreen(authMode);},[authMode,session]);
   const [authName,setAuthName] = useState('');const [authFirst,setAuthFirst]=useState('');const [authLast,setAuthLast]=useState('');
   const [authUsername,setAuthUsername] = useState('');
@@ -320,7 +321,7 @@ function App(){
       setAuthLoading(false);
     });
     const {data:{subscription}}=supabase.auth.onAuthStateChange((event,s)=>{
-      if(event==='SIGNED_IN'&&s?.user){trackStep('signed-in');trackStep('first-sign-in-on-this-device',{once:true});try{const k='pocket.loggedSignIn.'+s.user.id;const last=Number(sessionStorage.getItem(k)||0);if(Date.now()-last>3600000){sessionStorage.setItem(k,String(Date.now()));supabase.rpc('log_event',{p_kind:'activity',p_action:'signed in',p_detail:{}}).then(()=>{},()=>{});}}catch{/* ignore */}}
+      if(event==='SIGNED_IN'&&s?.user){try{localStorage.setItem('pocket.hasSignedIn','1')}catch{/* ignore */}trackStep('signed-in');trackStep('first-sign-in-on-this-device',{once:true});try{const k='pocket.loggedSignIn.'+s.user.id;const last=Number(sessionStorage.getItem(k)||0);if(Date.now()-last>3600000){sessionStorage.setItem(k,String(Date.now()));supabase.rpc('log_event',{p_kind:'activity',p_action:'signed in',p_detail:{}}).then(()=>{},()=>{});}}catch{/* ignore */}}
       if(event==='PASSWORD_RECOVERY'){
         setAuthMode('update-password');
         setAuthPassword('');
@@ -1078,8 +1079,9 @@ function App(){
     const firstName=authFirst.trim().replace(/\s+/g,' '),lastName=authLast.trim().replace(/\s+/g,' ');
     if(!firstName||!lastName){trackStep('signup-error-name');setAuthMsg('Enter your first name and last name.');return;}
     const fullName=`${firstName} ${lastName}`;
-    if(authPassword.length<10){trackStep('signup-error-password');setAuthMsg('Use a password with at least 10 characters.');return;}
-    const username=authUsername.trim();
+    if(authPassword.length<8){trackStep('signup-error-password');setAuthMsg('Use a password with at least 8 characters.');return;}
+    // No username typed: make one from the first name, e.g. nora.4821
+    const username=authUsername.trim()||`${(firstName.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'')||'pocket').slice(0,20)}.${Math.floor(1000+Math.random()*9000)}`;
     if(!/^[a-zA-Z0-9._-]{3,32}$/.test(username)){trackStep('signup-error-username');setAuthMsg('Choose a username (3–32 characters: letters, numbers, dots, underscores or hyphens).');return;}
     setBusy(true);setAuthMsg('');
     if(!authEmail.trim()){
@@ -1088,7 +1090,8 @@ function App(){
       trackStep('account-created');
       const {error:inError}=await supabase.auth.signInWithPassword({email:`${username.toLowerCase().replace(/[^a-z0-9._-]/g,'-')}@users.pocket.local`,password:authPassword});
       setBusy(false);
-      if(inError){setAuthMode('signin');setAuthMsg('Account created! Sign in with your username.');}
+      if(inError){setAuthMode('signin');setAuthMsg(`Account created! Sign in with your username: ${username}`);}
+      else if(!authUsername.trim())setToast(`Welcome! Your username is ${username}. You can change it in Account & profile.`);
       return;
     }
     const {data,error}=await supabase.auth.signUp({
@@ -1122,7 +1125,7 @@ function App(){
   }
   async function updatePassword(e){
     e.preventDefault(); if(!supabase)return;
-    if(authPassword.length<10){setAuthMsg('Use a password with at least 10 characters.');return;}
+    if(authPassword.length<8){setAuthMsg('Use a password with at least 8 characters.');return;}
     if(authPassword!==authConfirmPassword){setAuthMsg('The passwords do not match.');return;}
     setBusy(true);setAuthMsg('');
     const {error}=await supabase.auth.updateUser({password:authPassword});
