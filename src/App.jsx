@@ -15,6 +15,7 @@ import { SmsPage } from './features/sms/SmsPage.jsx';
 import { AccessManagementPage } from './features/admin/AccessManagementPage.jsx';
 import { LogsAdminPage } from './features/admin/LogsAdminPage.jsx';
 import { ActivityPage } from './features/activity/ActivityPage.jsx';
+import { trackAuthScreen, trackPage, trackStep } from './lib/analytics.js';
 import { EmailStatusBar } from './components/ui/EmailStatusBar.jsx';
 import { WelcomeWizard } from './features/overview/WelcomeWizard.jsx';
 import { AppTour } from './components/ui/AppTour.jsx';
@@ -201,6 +202,10 @@ function App(){
   const [authEmail,setAuthEmail] = useState('');
   const [authMsg,setAuthMsg] = useState('');
   const [authMode,setAuthMode] = useState('choice');
+  // Anonymous page and step counts for Vercel Analytics (no personal data).
+  useEffect(()=>{try{const u=new URL(window.location.href);if(u.searchParams.get('from')==='landing'){trackStep('from-landing');u.searchParams.delete('from');window.history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch{/* ignore */}},[]);
+  useEffect(()=>{if(session)trackPage(page);},[page,session]);
+  useEffect(()=>{if(!session)trackAuthScreen(authMode);},[authMode,session]);
   const [authName,setAuthName] = useState('');const [authFirst,setAuthFirst]=useState('');const [authLast,setAuthLast]=useState('');
   const [authUsername,setAuthUsername] = useState('');
   const [authGender,setAuthGender] = useState('');
@@ -315,7 +320,7 @@ function App(){
       setAuthLoading(false);
     });
     const {data:{subscription}}=supabase.auth.onAuthStateChange((event,s)=>{
-      if(event==='SIGNED_IN'&&s?.user){try{const k='pocket.loggedSignIn.'+s.user.id;const last=Number(sessionStorage.getItem(k)||0);if(Date.now()-last>3600000){sessionStorage.setItem(k,String(Date.now()));supabase.rpc('log_event',{p_kind:'activity',p_action:'signed in',p_detail:{}}).then(()=>{},()=>{});}}catch{/* ignore */}}
+      if(event==='SIGNED_IN'&&s?.user){trackStep('signed-in');trackStep('first-sign-in-on-this-device',{once:true});try{const k='pocket.loggedSignIn.'+s.user.id;const last=Number(sessionStorage.getItem(k)||0);if(Date.now()-last>3600000){sessionStorage.setItem(k,String(Date.now()));supabase.rpc('log_event',{p_kind:'activity',p_action:'signed in',p_detail:{}}).then(()=>{},()=>{});}}catch{/* ignore */}}
       if(event==='PASSWORD_RECOVERY'){
         setAuthMode('update-password');
         setAuthPassword('');
@@ -576,6 +581,7 @@ function App(){
     let pending=null;
     if(dupKey){pending=run.then(r=>r.error?null:r.data);recentSaves.current.set(dupKey,{at:Date.now(),promise:pending.then(()=>null)});for(const [k,v] of recentSaves.current)if(Date.now()-v.at>60000)recentSaves.current.delete(k);}
     const res=await run;
+    if(!existingId&&!res.error){if(table==='financial_accounts'&&!(accounts||[]).length)trackStep('first-account',{once:true});if(table==='transactions'&&!(transactions||[]).length)trackStep('first-transaction',{once:true});}
     if(dupKey&&res.error)recentSaves.current.delete(dupKey);
     if(res.error){const m=/FREE_LIMIT:(\w+):(\d+)/.exec(res.error.message||'');if(m){setFreeLimitHit({what:m[1],max:Number(m[2])});return null;}setToast(res.error.message);return null;}return res.data;
   }
@@ -1060,6 +1066,7 @@ function App(){
     setAuthMsg(error ? error.message : 'If this address has a pending confirmation, a new confirmation email has been sent. Check your inbox and spam folder.');
   }
   async function signInWithGoogle(){
+    trackStep('google-clicked');
     if(!supabase){setAuthMsg('Google sign-in is unavailable until Supabase is configured.');return;}
     setBusy(true);setAuthMsg('');
     const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:authRedirectUrl()}});
@@ -1067,16 +1074,18 @@ function App(){
   }
   async function signUp(e){
     e.preventDefault(); if(!supabase)return;
+    trackStep('signup-submitted');
     const firstName=authFirst.trim().replace(/\s+/g,' '),lastName=authLast.trim().replace(/\s+/g,' ');
-    if(!firstName||!lastName){setAuthMsg('Enter your first name and last name.');return;}
+    if(!firstName||!lastName){trackStep('signup-error-name');setAuthMsg('Enter your first name and last name.');return;}
     const fullName=`${firstName} ${lastName}`;
-    if(authPassword.length<10){setAuthMsg('Use a password with at least 10 characters.');return;}
+    if(authPassword.length<10){trackStep('signup-error-password');setAuthMsg('Use a password with at least 10 characters.');return;}
     const username=authUsername.trim();
-    if(!/^[a-zA-Z0-9._-]{3,32}$/.test(username)){setAuthMsg('Choose a username (3–32 characters: letters, numbers, dots, underscores or hyphens).');return;}
+    if(!/^[a-zA-Z0-9._-]{3,32}$/.test(username)){trackStep('signup-error-username');setAuthMsg('Choose a username (3–32 characters: letters, numbers, dots, underscores or hyphens).');return;}
     setBusy(true);setAuthMsg('');
     if(!authEmail.trim()){
       const {error:fnError}=await supabase.functions.invoke('public-signup',{body:{full_name:fullName,first_name:firstName,last_name:lastName,gender:authGender,avatar:defaultAvatarForGender(authGender),username,password:authPassword}});
-      if(fnError){let msg=fnError.message;try{const j=await fnError.context?.json?.();if(j?.error)msg=j.error;}catch{}setBusy(false);setAuthMsg(msg||'Could not create the account.');return;}
+      if(fnError){let msg=fnError.message;try{const j=await fnError.context?.json?.();if(j?.error)msg=j.error;}catch{}setBusy(false);trackStep('signup-error-server');setAuthMsg(msg||'Could not create the account.');return;}
+      trackStep('account-created');
       const {error:inError}=await supabase.auth.signInWithPassword({email:`${username.toLowerCase().replace(/[^a-z0-9._-]/g,'-')}@users.pocket.local`,password:authPassword});
       setBusy(false);
       if(inError){setAuthMode('signin');setAuthMsg('Account created! Sign in with your username.');}
@@ -1088,9 +1097,10 @@ function App(){
       options:{data:{full_name:fullName,first_name:firstName,last_name:lastName,username,gender:authGender,avatar:defaultAvatarForGender(authGender)},emailRedirectTo:authRedirectUrl()}
     });
     setBusy(false);
-    if(error){setAuthMsg(error.message);return;}
+    if(error){trackStep('signup-error-server');setAuthMsg(error.message);return;}
+    trackStep('account-created');
     if(data.session){setAuthMsg('Account created successfully.');}
-    else {setAuthMode('signin');setAuthMsg('Account created! Check your email to confirm your address, then sign in.');}
+    else {trackStep('confirm-email-sent');setAuthMode('signin');setAuthMsg('Account created! Check your email to confirm your address, then sign in.');}
   }
   async function sendEmailVerification(){
     const email=session?.user?.email;if(!supabase||!email)return false;
