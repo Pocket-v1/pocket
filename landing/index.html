@@ -147,9 +147,17 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .faq p{margin:0 0 24px;font-size:17px;line-height:1.85;color:var(--text-3)}
 .faq a{color:var(--gold)}
 /* Final CTA */
-.final{margin:112px auto 0;max-width:1152px;border-radius:36px;padding:72px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;background:radial-gradient(600px 300px at 50% 0%,rgba(49,87,246,.45),transparent 70%),var(--panel);border:1px solid var(--line);width:calc(100% - 48px)}
-.final h2{margin:0;font-size:clamp(34px,5vw,58px);font-weight:800}
-.final p{margin:0;font-size:21px;color:var(--text-3)}
+.final{position:relative;overflow:hidden;margin:120px auto 0;max-width:1152px;width:calc(100% - 48px);border-radius:36px;padding:72px 64px 0;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;background:linear-gradient(135deg,#1c2556 0%,#131a3a 55%,#0f1428 100%);border:1px solid rgba(233,216,166,.3);box-shadow:0 40px 120px rgba(0,0,0,.45)}
+.final::before{content:"";position:absolute;width:520px;height:520px;top:-220px;right:-120px;border-radius:50%;background:radial-gradient(circle,rgba(233,216,166,.22),transparent 65%);pointer-events:none}
+.final::after{content:"";position:absolute;width:600px;height:600px;bottom:-300px;left:-100px;border-radius:50%;background:radial-gradient(circle,rgba(49,87,246,.45),transparent 65%);pointer-events:none}
+.final-txt{position:relative;z-index:1;flex:1 1 420px;display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding-bottom:72px}
+.final h2{margin:0;font-size:clamp(36px,5vw,60px);font-weight:800;line-height:1.15}
+.final h2 em{font-style:normal;color:var(--gold)}
+.final p{margin:0;font-size:21px;line-height:1.7;color:var(--text-2);max-width:460px}
+.final .trust{justify-content:flex-start;animation:none}
+.final-img{position:relative;z-index:1;flex:0 0 auto;width:300px;height:400px;border-radius:40px 40px 0 0;border:8px solid #2a3366;border-bottom:0;overflow:hidden;box-shadow:0 0 100px rgba(49,87,246,.45);transform:rotate(-4deg) translateY(16px);transition:transform .5s}
+.final:hover .final-img{transform:rotate(0) translateY(0)}
+.final-img img{width:100%;height:auto}
 /* Footer */
 .foot{margin-top:96px;border-top:1px solid var(--line)}
 .foot .wrap{padding-top:36px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
@@ -159,7 +167,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .links .ph{font-size:21px}
 .elite{color:#a2abc0;font-size:15px;direction:ltr;font-family:Manrope,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .elite b{color:#fff}
-@media (max-width:760px){.steps.flow::before{display:none}.mq{margin-top:80px}.shot,.shot-f{width:200px}.shot-f{height:420px}.nav a.l{display:none}.p-side{display:none}.p-main{width:250px;height:520px}.hero{padding-top:64px}.sec{padding-top:80px}.plan,.card,.nums>div{padding:26px}.btn{font-size:19px;padding:16px 32px}.final{margin-top:80px;padding:52px 20px}}
+@media (max-width:760px){.final{padding:48px 24px 0}.final-txt{padding-bottom:40px}.final-img{width:240px;height:300px;margin:0 auto}.steps.flow::before{display:none}.mq{margin-top:80px}.shot,.shot-f{width:200px}.shot-f{height:420px}.nav a.l{display:none}.p-side{display:none}.p-main{width:250px;height:520px}.hero{padding-top:64px}.sec{padding-top:80px}.plan,.card,.nums>div{padding:26px}.btn{font-size:19px;padding:16px 32px}.final{margin-top:80px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!-- Vercel Web Analytics -->
@@ -267,9 +275,14 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 </section>
 
 <section class="final rv">
-<h2>مصروفك كله في جيبك</h2>
-<p>ابدأ تتابع فلوسك من النهاردة. مجانًا.</p>
+<div class="final-txt">
+<span class="tag">ابدأ النهاردة</span>
+<h2>مصروفك كله<br><em>في جيبك</em></h2>
+<p>اعمل حسابك في أقل من دقيقة، وابدأ تشوف فلوسك بتروح فين من أول يوم.</p>
 <a class="btn" href="https://pocket-egypt.com/?from=landing">ابدأ مجانًا<svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-arrow-left"/></svg></a>
+<div class="trust"><span><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check"/></svg>مجاني تبدأ بيه</span><span><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check"/></svg>من غير تحميل</span></div>
+</div>
+<div class="final-img" aria-hidden="true"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="" loading="lazy"></div>
 </section>
 </main>
 
