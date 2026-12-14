@@ -15,13 +15,20 @@ export function setLang(lang){
 const ATTRS=['placeholder','title','aria-label'];
 const SKIP='script,style,textarea,code,pre,[data-no-i18n],[contenteditable="true"]';
 
+function lookup(t){
+  let out=AR[t];
+  if(out===undefined){for(const [re,fn] of AR_PATTERNS){const m=t.match(re);if(m){out=fn(m);break}}}
+  return out;
+}
 export function tr(text){
   if(!text)return text;
   const t=text.replace(/\s+/g,' ').trim();
   if(!t)return text;
-  let out=AR[t];
+  let out=lookup(t);
   if(out===undefined){
-    for(const [re,fn] of AR_PATTERNS){const m=t.match(re);if(m){out=fn(m);break}}
+    // Try again without edge separators like "· ", "(", ":" so split text nodes still translate.
+    const m=t.match(/^([·•\-–—(:\s]*)(.*?)([·•\-–—):.,\s]*)$/);
+    if(m&&m[2]&&m[2]!==t){const core=lookup(m[2]);if(core!==undefined)out=m[1]+core+m[3];}
   }
   if(out===undefined)return text;
   const lead=text.match(/^\s*/)[0],tail=text.match(/\s*$/)[0];

@@ -10,3 +10,5 @@ html[dir="rtl"] .metric-value{text-align:right}
 html[dir="rtl"] .topbar-left{min-width:0}
 html[dir="rtl"] .topbar-left>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:430px){html[dir="rtl"] .topbar-left>b{display:none}}
+/* Leftover English (user data, names) keeps its own direction so "." and "()" land in the right place. */
+html[dir="rtl"] :is(span,b,strong,small,em,a){unicode-bidi:plaintext}
