@@ -4,18 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket — مصروفك كله في جيبك</title>
-<meta name="description" content="سجّل مصروفك، تابع فواتيرك، واعرف هتصرف كام آخر الشهر. كل حساباتك في مكان واحد.">
+<meta name="description" content="سجّل مصروفك، تابع فواتيرك وأقساطك، واعرف هتصرف كام آخر الشهر. كل حساباتك في مكان واحد.">
 <meta name="theme-color" content="#070b1f">
+<link rel="canonical" href="https://about.pocket-egypt.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://about.pocket-egypt.com/">
+<meta property="og:site_name" content="Pocket">
+<meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="Pocket — مصروفك كله في جيبك">
-<meta property="og:description" content="سجّل مصروفك، تابع فواتيرك، واعرف هتصرف كام آخر الشهر.">
-<meta property="og:image" content="assets/f134c67fe016799f50ad59ab0e944f18.png">
+<meta property="og:description" content="سجّل مصروفك، تابع فواتيرك وأقساطك، واعرف هتصرف كام آخر الشهر.">
+<meta property="og:image" content="https://about.pocket-egypt.com/assets/f134c67fe016799f50ad59ab0e944f18.png">
+<meta property="og:image:alt" content="شاشة Pocket الرئيسية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://about.pocket-egypt.com/assets/f134c67fe016799f50ad59ab0e944f18.png">
 <link rel="icon" href="assets/aa2f7f7faf40cfc7f33b654d1dbabd37.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&amp;family=Manrope:wght@400;600;800&amp;family=Cairo:wght@500;700;800&amp;display=swap">
 <style>
+/* Colors follow Pocket's design system (src/design-system/tokens.css) */
+:root{--brand:#3157f6;--brand-hover:#2449df;--hero-from:#2c4fe6;--hero-to:#7468e6;--success:#32b98a;--gold:#e9d8a6;--plus-ink:#131a3a;--plus-ink-2:#222b55;--bg:#070b1f;--text-2:#c9d3ff;--text-3:#b9c4ea;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.07)}
 body{margin:0}a{text-decoration:none}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:translateY(50px) scale(.85) rotate(0)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(50px) scale(.85)}to{opacity:1;transform:none}}
 @keyframes flt{0%,100%{translate:0 0}50%{translate:0 -16px}}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,50px)}}
 @keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
@@ -26,34 +36,216 @@ body{margin:0}a{text-decoration:none}
 .cta{animation:ring 2s ease-out infinite}
 .fc{transition:transform .3s,border-color .3s}.fc:hover{transform:translateY(-8px);border-color:rgba(36,197,244,.6)}
 @supports (animation-timeline:view()){.rv{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+html,body{background:var(--bg);overflow-x:hidden}img{max-width:100%}
+.ph{width:1em;height:1em;flex:0 0 auto;display:inline-block}
+/* One primary button style everywhere */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--brand);color:#fff;font-family:Cairo,Manrope,sans-serif;font-weight:700;border-radius:99px;min-height:44px;box-sizing:border-box;padding:20px 44px;font-size:24px;transition:background .2s}
+.btn:hover{background:var(--brand-hover)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,.mq:focus-visible{outline:3px solid #24c5f4;outline-offset:3px}
+.btn-sm{padding:12px 26px;font-size:18px}
+.btn-light{background:#fff;color:var(--brand)}.btn-light:hover{background:#eaf0ff}
+.btn .ph{font-size:22px}
+.wrap{position:relative;max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.sec{padding-top:96px}
+.h2{margin:0 0 12px;font-size:clamp(32px,5vw,52px);font-weight:800;text-align:center;line-height:1.25}
+.lead{margin:0 auto 40px;max-width:680px;text-align:center;font-size:clamp(18px,2.2vw,22px);line-height:1.7;color:var(--text-2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.ico{width:52px;height:52px;border-radius:16px;background:rgba(36,197,244,.16);color:#24c5f4;display:flex;align-items:center;justify-content:center;font-size:28px}
+.ico.v{background:rgba(185,155,255,.18);color:#b99bff}
+.ico.g{background:rgba(233,216,166,.16);color:var(--gold)}
+.ico.s{background:rgba(50,185,138,.16);color:#5fd6aa}
+.ct{font-size:24px;font-weight:800;color:#fff}
+.cd{font-size:18px;line-height:1.7;color:var(--text-3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--min,320px),100%),1fr));gap:24px}
+/* Phones strip: pauses on hover/focus, captions, duplicates hidden from screen readers */
+.mq{position:relative;overflow:hidden;direction:ltr;padding:16px 0 40px}
+.mq-track{display:flex;gap:28px;width:max-content;animation:mq 40s linear infinite}
+.mq:hover .mq-track,.mq:focus-within .mq-track,.mq.paused .mq-track{animation-play-state:paused}
+.phone{flex:0 0 auto;width:250px;display:flex;flex-direction:column;align-items:center;gap:14px;margin:0}
+.phone-f{width:250px;height:520px;border-radius:40px;background:#0a0a10;border:2px solid #2a2f4a;padding:7px;box-sizing:border-box;box-shadow:0 0 0 5px #151a33,0 30px 70px rgba(0,0,0,.5);overflow:hidden}
+.phone-f img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px}
+.phone figcaption{direction:rtl;font-size:18px;font-weight:700;color:var(--text-2)}
+.mq-btn{display:flex;margin:0 auto;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);color:var(--text-2);font-family:Cairo,sans-serif;font-size:16px;border-radius:99px;padding:10px 20px;min-height:44px;cursor:pointer}
+/* Spotlight rows */
+.spot{display:flex;flex-wrap:wrap;align-items:center;gap:48px;margin-top:64px}
+.spot:nth-child(even){flex-direction:row-reverse}
+.spot-txt{flex:1 1 min(420px,100%);display:flex;flex-direction:column;gap:16px}
+.spot-img{flex:1 1 min(360px,100%);display:flex;justify-content:center}
+.spot-img img{width:min(340px,100%);border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 80px rgba(49,87,246,.25)}
+.tag{align-self:flex-start;border-radius:99px;padding:6px 16px;font-size:16px;font-weight:700;background:rgba(36,197,244,.15);color:#24c5f4}
+.tag.plus{background:rgba(233,216,166,.15);color:var(--gold)}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;font-size:19px;line-height:1.6;color:var(--text-2)}
+.ticks .ph{font-size:22px;color:var(--success);margin-top:5px}
+/* Steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px}
+.step{position:relative}
+.num{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Sora,sans-serif;font-weight:800;font-size:20px}
+/* Plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:24px;align-items:stretch}
+.plan{border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.plan-free{background:var(--card);border:1px solid var(--line)}
+.plan-plus{background:linear-gradient(160deg,var(--plus-ink-2),var(--plus-ink));border:1px solid rgba(233,216,166,.45);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.plan-name{display:flex;align-items:center;gap:10px;font-family:Sora,Cairo,sans-serif;font-size:30px;font-weight:800}
+.plan-plus .plan-name{color:var(--gold)}
+.plan-sub{font-size:19px;color:var(--text-2);line-height:1.6}
+.trial{align-self:flex-start;background:var(--gold);color:var(--plus-ink);font-weight:800;border-radius:99px;padding:8px 18px;font-size:17px}
+.plan .ticks .ph{color:var(--gold)}.plan-free .ticks .ph{color:var(--success)}
+.plan-note{font-size:16px;color:#a2abc0;line-height:1.6;margin-top:auto}
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 24px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:20px 0;font-size:20px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ph{font-size:22px;color:#24c5f4;transition:transform .2s}
+.faq details[open] summary .ph{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:18px;line-height:1.8;color:var(--text-3)}
+.faq a{color:#24c5f4}
+/* Footer */
+.foot{padding:48px 24px 40px;max-width:1200px;margin:0 auto;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.links a{display:inline-flex;align-items:center;gap:8px;color:var(--text-2);font-size:16px;min-height:44px;padding:0 12px;border-radius:12px}
+.links a:hover{background:rgba(255,255,255,.06);color:#fff}
+.links .ph{font-size:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Small phones: keep the hero phone readable */
+@media (max-width:560px){.fl-2,.fl-3{display:none}.fl-1{width:150px!important;top:4%!important}.btn{padding:16px 30px;font-size:20px}.sec{padding-top:72px}.plan,.card{padding:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mq{overflow-x:auto}}
 </style>
-<style>html,body{background:#070b1f;overflow-x:hidden}img{max-width:100%}</style>
 <!-- Vercel Web Analytics -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-bank" viewBox="0 0 256 256"><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></symbol><symbol id="i-car" viewBox="0 0 256 256"><path d="M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM64,200H40V184H64Zm128,0V184h24v16Zm24-32H40V120H216ZM56,144a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16H64A8,8,0,0,1,56,144Zm112,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,144Z"/></symbol><symbol id="i-chat-circle-text" viewBox="0 0 256 256"><path d="M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol><symbol id="i-crown-simple" viewBox="0 0 256 256"><path d="M230.9,73.6A15.85,15.85,0,0,0,212,77.39l-33.67,36.29-35.8-80.29a1,1,0,0,1,0-.1,16,16,0,0,0-29.06,0,1,1,0,0,1,0,.1l-35.8,80.29L44,77.39A16,16,0,0,0,16.25,90.81c0,.11,0,.21.07.32L39,195a16,16,0,0,0,15.72,13H201.29A16,16,0,0,0,217,195L239.68,91.13c0-.11,0-.21.07-.32A15.85,15.85,0,0,0,230.9,73.6ZM201.35,191.68l-.06.32H54.71l-.06-.32L32,88l.14.16,42,45.24a8,8,0,0,0,13.18-2.18L128,40l40.69,91.25a8,8,0,0,0,13.18,2.18l42-45.24L224,88Z"/></symbol><symbol id="i-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="i-hand-coins" viewBox="0 0 256 256"><path d="M230.33,141.06a24.43,24.43,0,0,0-21.24-4.23l-41.84,9.62A28,28,0,0,0,140,112H89.94a31.82,31.82,0,0,0-22.63,9.37L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9ZM164,96a36,36,0,0,0,5.9-.48,36,36,0,1,0,28.22-47A36,36,0,1,0,164,96Zm60-12a20,20,0,1,1-20-20A20,20,0,0,1,224,84ZM164,40a20,20,0,0,1,19.25,14.61,36,36,0,0,0-15,24.93A20.42,20.42,0,0,1,164,80a20,20,0,0,1,0-40Z"/></symbol><symbol id="i-instagram-logo" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol><symbol id="i-lock-key" viewBox="0 0 256 256"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol><symbol id="i-pause" viewBox="0 0 256 256"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></symbol><symbol id="i-piggy-bank" viewBox="0 0 256 256"><path d="M192,116a12,12,0,1,1-12-12A12,12,0,0,1,192,116ZM152,64H112a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm96,48v32a24,24,0,0,1-24,24h-2.36l-16.21,45.38A16,16,0,0,1,190.36,224H177.64a16,16,0,0,1-15.07-10.62L160.65,208h-57.3l-1.92,5.38A16,16,0,0,1,86.36,224H73.64a16,16,0,0,1-15.07-10.62L46,178.22a87.69,87.69,0,0,1-21.44-48.38A16,16,0,0,0,16,144a8,8,0,0,1-16,0,32,32,0,0,1,24.28-31A88.12,88.12,0,0,1,112,32H216a8,8,0,0,1,0,16H194.61a87.93,87.93,0,0,1,30.17,37c.43,1,.85,2,1.25,3A24,24,0,0,1,248,112Zm-16,0a8,8,0,0,0-8-8h-3.66a8,8,0,0,1-7.64-5.6A71.9,71.9,0,0,0,144,48H112A72,72,0,0,0,58.91,168.64a8,8,0,0,1,1.64,2.71L73.64,208H86.36l3.82-10.69A8,8,0,0,1,97.71,192h68.58a8,8,0,0,1,7.53,5.31L177.64,208h12.72l18.11-50.69A8,8,0,0,1,216,152h8a8,8,0,0,0,8-8Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-question" viewBox="0 0 256 256"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol><symbol id="i-receipt" viewBox="0 0 256 256"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></symbol><symbol id="i-shield-check" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol><symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol><symbol id="i-wallet" viewBox="0 0 256 256"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></symbol></svg>
 <main style="position:relative;width:100%;min-height:100vh;box-sizing:border-box;background:radial-gradient(900px 700px at 15% 8%,#14307a 0%,transparent 60%),radial-gradient(900px 800px at 90% 40%,#4a2a9a 0%,transparent 60%),#070b1f;color:#fff;font-family:Cairo,Manrope,sans-serif;overflow:hidden">
-<div style="position:absolute;top:120px;left:-160px;width:520px;height:520px;border-radius:50%;background:#1f6bff;opacity:.35;filter:blur(110px);animation:drift 14s ease-in-out infinite"></div>
-<div style="position:absolute;top:900px;right:-200px;width:600px;height:600px;border-radius:50%;background:#8a5cff;opacity:.3;filter:blur(120px);animation:drift 18s ease-in-out infinite reverse"></div>
-<div style="position:relative;max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;animation:rise .8s both"><div style="display:flex;align-items:center;gap:10px"><img src="assets/aa2f7f7faf40cfc7f33b654d1dbabd37.svg" alt="" style="width:34px;height:34px"><span style="font-family:Sora,sans-serif;font-weight:800;font-size:24px;color:#fff;letter-spacing:-1px;direction:ltr">Pocket</span></div><a href="https://pocket-egypt.com/?from=landing" style="display:inline-flex;align-items:center;gap:10px;background:#24c5f4;color:#06142e;font-family:Cairo,Manrope,sans-serif;font-weight:700;font-size:20px;padding:16px 32px;border-radius:99px;min-height:44px;box-sizing:border-box;padding:12px 26px;font-size:18px">جرّبه دلوقتي<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a></div>
-<div style="position:relative;max-width:1200px;margin:0 auto;padding:32px 24px 56px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div aria-hidden="true" style="position:absolute;top:120px;left:-160px;width:520px;height:520px;border-radius:50%;background:#1f6bff;opacity:.35;filter:blur(110px);animation:drift 14s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position:absolute;top:900px;right:-200px;width:600px;height:600px;border-radius:50%;background:#8a5cff;opacity:.3;filter:blur(120px);animation:drift 18s ease-in-out infinite reverse"></div>
+
+<header class="wrap" style="padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;animation:rise .8s both">
+<a href="#top" style="display:flex;align-items:center;gap:10px;min-height:44px" aria-label="Pocket"><img src="assets/aa2f7f7faf40cfc7f33b654d1dbabd37.svg" alt="" style="width:34px;height:34px"><span style="font-family:Sora,sans-serif;font-weight:800;font-size:24px;color:#fff;letter-spacing:-1px;direction:ltr">Pocket</span></a>
+<a class="btn btn-sm" href="https://pocket-egypt.com/?from=landing">جرّبه مجانًا<svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-arrow-left"/></svg></a>
+</header>
+
+<!-- HERO -->
+<section id="top" class="wrap" style="padding-top:32px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
 <div style="flex:1 1 min(440px,100%);display:flex;flex-direction:column;gap:28px">
 <div style="align-self:flex-start;background:rgba(36,197,244,.15);color:#24c5f4;border-radius:99px;padding:8px 20px;font-size:18px;font-weight:700;animation:rise .8s .1s both">إدارة مصروفك بسهولة</div>
 <h1 style="margin:0;font-size:clamp(52px,8vw,96px);line-height:1.1;font-weight:800;animation:rise .9s .2s both">مصروفك كله<br><span class="shine">في جيبك</span></h1>
-<p style="margin:0;font-size:clamp(20px,2.4vw,26px);line-height:1.7;color:#c9d3ff;animation:rise .9s .35s both">سجّل مصروفك، تابع فواتيرك، واعرف هتصرف كام آخر الشهر. كل حساباتك في مكان واحد.</p>
-<div style="animation:rise .9s .5s both"><a class="cta" href="https://pocket-egypt.com/?from=landing" style="display:inline-flex;align-items:center;gap:10px;background:#3157f6;color:#fff;font-family:Cairo,Manrope,sans-serif;font-weight:700;font-size:24px;padding:20px 44px;border-radius:99px;min-height:44px;box-sizing:border-box">جرّبه دلوقتي<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a></div></div>
+<p style="margin:0;font-size:clamp(20px,2.4vw,26px);line-height:1.7;color:var(--text-2);animation:rise .9s .35s both">سجّل مصروفك، تابع فواتيرك وأقساطك، واعرف هتصرف كام آخر الشهر. كل حساباتك في مكان واحد.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;animation:rise .9s .5s both"><a class="btn cta" href="https://pocket-egypt.com/?from=landing">جرّبه مجانًا<svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-arrow-left"/></svg></a><a href="#how" style="color:var(--text-2);font-size:20px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:0 12px">بيشتغل إزاي؟</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:18px;font-size:17px;color:var(--text-3);animation:rise .9s .6s both"><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check"/></svg>مجاني تبدأ بيه</span><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check"/></svg>بيشتغل من الموبايل</span><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check"/></svg>بالعربي والجنيه المصري</span></div>
+</div>
 <div style="flex:1 1 min(440px,100%);position:relative;display:flex;justify-content:center;padding:24px 0 40px">
-<div style="position:absolute;top:10%;width:420px;max-width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(49,87,246,.55),transparent 65%);filter:blur(30px)"></div>
+<div aria-hidden="true" style="position:absolute;top:10%;width:420px;max-width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(49,87,246,.55),transparent 65%);filter:blur(30px)"></div>
 <div style="position:relative;width:clamp(250px,68vw,340px);aspect-ratio:340/720;border-radius:52px;background:#0a0a10;border:2px solid #2a2f4a;padding:9px;box-sizing:border-box;box-shadow:0 0 0 7px #151a33,0 40px 100px rgba(0,0,0,.6),0 0 120px rgba(36,140,244,.35);overflow:hidden;animation:pop 1s .3s both"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="شاشة Pocket الرئيسية" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:44px"></div>
-<div style="position:absolute;top:12%;right:0;width:clamp(150px,36vw,290px);animation:pop .9s .8s both"><img src="assets/bf164ebc8ca9374aa9b80fcb32e4a78a.png" alt="المصروف المتوقع آخر الشهر" style="width:100%;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.5);rotate:4deg;animation:flt 6s 1.7s ease-in-out infinite"></div>
-<div style="position:absolute;bottom:16%;left:0;width:clamp(170px,40vw,330px);animation:pop .9s 1s both"><img src="assets/26f5185f366fcfaf3f7e96f647166a29.png" alt="المدفوعات القادمة" style="width:100%;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.5);rotate:-4deg;animation:flt 7s 2s ease-in-out infinite reverse"></div>
-<div style="position:absolute;bottom:2%;right:4%;width:clamp(150px,32vw,260px);animation:pop .9s 1.2s both"><img src="assets/3e62cd7d9f31d3c5bb22d4b5db6616b5.png" alt="حساب في Pocket" style="width:100%;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.5);rotate:3deg;animation:flt 8s 2.2s ease-in-out infinite"></div></div></div>
-<div class="rv" style="position:relative;overflow:hidden;direction:ltr;padding:16px 0 56px"><div style="display:flex;gap:28px;width:max-content;animation:mq 40s linear infinite"><div style="flex:0 0 auto;width:250px;height:520px;border-radius:40px;background:#0a0a10;border:2px solid #2a2f4a;padding:7px;box-sizing:border-box;box-shadow:0 0 0 5px #151a33,0 30px 70px rgba(0,0,0,.5);overflow:hidden"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="أهداف الادخار" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px"></div><div style="flex:0 0 auto;width:250px;height:520px;border-radius:40px;background:#0a0a10;border:2px solid #2a2f4a;padding:7px;box-sizing:border-box;box-shadow:0 0 0 5px #151a33,0 30px 70px rgba(0,0,0,.5);overflow:hidden"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="الميزانيات" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px"></div><div style="flex:0 0 auto;width:250px;height:520px;border-radius:40px;background:#0a0a10;border:2px solid #2a2f4a;padding:7px;box-sizing:border-box;box-shadow:0 0 0 5px #151a33,0 30px 70px rgba(0,0,0,.5);overflow:hidden"><img src="assets/dcc97126ee417cbb23082841a45660f5.png" alt="المعاملات" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px"></div><div style="flex:0 0 auto;width:250px;height:520px;border-radius:40px;background:#0a0a10;border:2px solid #2a2f4a;padding:7px;box-sizing:border-box;box-shadow:0 0 0 5px #151a33,0 30px 70px rgba(0,0,0,.5);overflow:hidden"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="الشاشة الرئيسية" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px"></div><div style="flex:0 0 auto;width:250px;height:520px;border-radius:40px;background:#0a0a10;border:2px solid #2a2f4a;padding:7px;box-sizing:border-box;box-shadow:0 0 0 5px #151a33,0 30px 70px rgba(0,0,0,.5);overflow:hidden"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="أهداف الادخار" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px"></div><div style="flex:0 0 auto;width:250px;height:520px;border-radius:40px;background:#0a0a10;border:2px solid #2a2f4a;padding:7px;box-sizing:border-box;box-shadow:0 0 0 5px #151a33,0 30px 70px rgba(0,0,0,.5);overflow:hidden"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="الميزانيات" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px"></div><div style="flex:0 0 auto;width:250px;height:520px;border-radius:40px;background:#0a0a10;border:2px solid #2a2f4a;padding:7px;box-sizing:border-box;box-shadow:0 0 0 5px #151a33,0 30px 70px rgba(0,0,0,.5);overflow:hidden"><img src="assets/dcc97126ee417cbb23082841a45660f5.png" alt="المعاملات" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px"></div><div style="flex:0 0 auto;width:250px;height:520px;border-radius:40px;background:#0a0a10;border:2px solid #2a2f4a;padding:7px;box-sizing:border-box;box-shadow:0 0 0 5px #151a33,0 30px 70px rgba(0,0,0,.5);overflow:hidden"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="الشاشة الرئيسية" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px"></div></div></div>
-<div id="features" style="position:relative;max-width:1200px;margin:0 auto;padding:24px 24px 0"><h2 class="rv" style="margin:0 0 32px;font-size:clamp(34px,5vw,52px);font-weight:800;text-align:center">كل اللي محتاجه في مكان واحد</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px"><div class="fc rv" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px"><div style="width:52px;height:52px;border-radius:16px;background:rgba(36,197,244,.16);color:#24c5f4;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg></div><div style="font-size:26px;font-weight:800;color:#fff">اعرف فلوسك راحت فين</div><div style="font-size:19px;line-height:1.6;color:#b9c4ea">كل مصروف بيتقسّم حسب القسم، وتشوف الصورة الكاملة من أول نظرة.</div></div><div class="fc rv" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px"><div style="width:52px;height:52px;border-radius:16px;background:rgba(36,197,244,.16);color:#24c5f4;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></div><div style="font-size:26px;font-weight:800;color:#fff">فواتير واشتراكات في ميعادها</div><div style="font-size:19px;line-height:1.6;color:#b9c4ea">سجّلها مرة واحدة، وPocket يوريك ميعاد كل واحدة.</div></div><div class="fc rv" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px"><div style="width:52px;height:52px;border-radius:16px;background:rgba(36,197,244,.16);color:#24c5f4;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></div><div style="font-size:26px;font-weight:800;color:#fff">توقّع آخر الشهر</div><div style="font-size:19px;line-height:1.6;color:#b9c4ea">بيحسبلك المصروف المتوقع من متوسط مصروفك اليومي.</div></div><div class="fc rv" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px"><div style="width:52px;height:52px;border-radius:16px;background:rgba(185,155,255,.18);color:#b99bff;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></div><div style="font-size:26px;font-weight:800;color:#fff">كل الحسابات في مكان واحد</div><div style="font-size:19px;line-height:1.6;color:#b9c4ea">كاش وبنك ومحفظة، ورصيد كل حساب لوحده.</div></div><div class="fc rv" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px"><div style="width:52px;height:52px;border-radius:16px;background:rgba(185,155,255,.18);color:#b99bff;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div><div style="font-size:26px;font-weight:800;color:#fff">أهداف ادخار</div><div style="font-size:19px;line-height:1.6;color:#b9c4ea">حط هدفك وشوف نسبة اللي وفّرته.</div></div><div class="fc rv" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px"><div style="width:52px;height:52px;border-radius:16px;background:rgba(185,155,255,.18);color:#b99bff;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></div><div style="font-size:26px;font-weight:800;color:#fff">ميزانية شهرية</div><div style="font-size:19px;line-height:1.6;color:#b9c4ea">حدد حد لكل قسم، وتابع اللي فاضل.</div></div></div></div>
-<div class="rv" style="position:relative;max-width:1200px;margin:80px auto;padding:56px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px;background:linear-gradient(135deg,#3157f6,#7562f5);border-radius:40px;box-sizing:border-box;width:calc(100% - 48px)"><div style="font-size:clamp(36px,5vw,56px);font-weight:800">مصروفك كله في جيبك</div><div style="font-size:24px;color:#e6ebff">ابدأ تتابع فلوسك من النهاردة.</div><a href="https://pocket-egypt.com/?from=landing" style="display:inline-flex;align-items:center;gap:10px;background:#fff;color:#3157f6;font-family:Cairo,Manrope,sans-serif;font-weight:700;font-size:20px;padding:16px 32px;border-radius:99px;min-height:44px;box-sizing:border-box;padding:20px 44px;font-size:24px">جرّبه دلوقتي<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a></div>
-<div style="background:transparent;padding:40px 24px;max-width:1200px;margin:0 auto;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-family:Cairo,Manrope,sans-serif"><div style="display:flex;align-items:center;gap:10px"><img src="assets/aa2f7f7faf40cfc7f33b654d1dbabd37.svg" alt="" style="width:34px;height:34px"><span style="font-family:Sora,sans-serif;font-weight:800;font-size:24px;color:#fff;letter-spacing:-1px;direction:ltr">Pocket</span></div><a href="https://elitetechegy.com" target="_blank" rel="noopener" style="color:#a2abc0;font-size:16px;direction:ltr;font-family:Manrope,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:44px">Powered by <b style="color:#fff;font-weight:800">elitetechegy.com</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></main>
+<div class="fl-1" style="position:absolute;top:12%;right:0;width:clamp(150px,36vw,290px);animation:pop .9s .8s both"><img src="assets/bf164ebc8ca9374aa9b80fcb32e4a78a.png" alt="المصروف المتوقع آخر الشهر" style="width:100%;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.5);rotate:4deg;animation:flt 6s 1.7s ease-in-out infinite"></div>
+<div class="fl-2" style="position:absolute;bottom:16%;left:0;width:clamp(170px,40vw,330px);animation:pop .9s 1s both"><img src="assets/26f5185f366fcfaf3f7e96f647166a29.png" alt="المدفوعات القادمة" style="width:100%;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.5);rotate:-4deg;animation:flt 7s 2s ease-in-out infinite reverse"></div>
+<div class="fl-3" style="position:absolute;bottom:2%;right:4%;width:clamp(150px,32vw,260px);animation:pop .9s 1.2s both"><img src="assets/3e62cd7d9f31d3c5bb22d4b5db6616b5.png" alt="حساب في Pocket" style="width:100%;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.5);rotate:3deg;animation:flt 8s 2.2s ease-in-out infinite"></div>
+</div>
+</section>
+
+<!-- PHONES STRIP -->
+<section aria-label="صور من Pocket">
+<div class="mq rv" id="mq" tabindex="0"><div class="mq-track">
+<figure class="phone"><div class="phone-f"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="أهداف الادخار" loading="lazy"></div><figcaption>أهداف الادخار</figcaption></figure><figure class="phone"><div class="phone-f"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="الميزانيات" loading="lazy"></div><figcaption>الميزانيات</figcaption></figure><figure class="phone"><div class="phone-f"><img src="assets/dcc97126ee417cbb23082841a45660f5.png" alt="المعاملات" loading="lazy"></div><figcaption>المعاملات</figcaption></figure><figure class="phone"><div class="phone-f"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="الشاشة الرئيسية" loading="lazy"></div><figcaption>الشاشة الرئيسية</figcaption></figure><figure class="phone" aria-hidden="true"><div class="phone-f"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="" loading="lazy"></div><figcaption>أهداف الادخار</figcaption></figure><figure class="phone" aria-hidden="true"><div class="phone-f"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="" loading="lazy"></div><figcaption>الميزانيات</figcaption></figure><figure class="phone" aria-hidden="true"><div class="phone-f"><img src="assets/dcc97126ee417cbb23082841a45660f5.png" alt="" loading="lazy"></div><figcaption>المعاملات</figcaption></figure><figure class="phone" aria-hidden="true"><div class="phone-f"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="" loading="lazy"></div><figcaption>الشاشة الرئيسية</figcaption></figure>
+</div></div>
+<button type="button" class="mq-btn" id="mqBtn" aria-pressed="false"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-pause"/></svg><span>وقّف الصور</span></button>
+</section>
+
+<!-- PROBLEMS -->
+<section class="wrap sec" id="why" style="--min:250px">
+<h2 class="h2 rv">الشهر بيخلص قبل المرتب؟</h2>
+<p class="lead rv">مش لوحدك. Pocket معمول للمشاكل اللي بنقابلها كلنا كل شهر.</p>
+<div class="grid">
+<div class="card fc rv"><div class="ico"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-question"/></svg></div><div class="ct">"الفلوس راحت فين؟"</div><div class="cd">كل مصروف بيتقسّم حسب القسم، وتشوف بالظبط فين أكتر حاجة بتصرف عليها.</div></div>
+<div class="card fc rv"><div class="ico"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-receipt"/></svg></div><div class="ct">اشتراكات بتتخصم وإنت ناسي</div><div class="cd">سجّل فواتيرك واشتراكاتك مرة واحدة، وPocket يوريك ميعاد كل واحدة قبل ما تيجي.</div></div>
+<div class="card fc rv"><div class="ico v"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-hand-coins"/></svg></div><div class="ct">أقساط وديون كتير</div><div class="cd">كل قسط بميعاده واللي اتدفع منه واللي فاضل، سواء قسط موبايل أو قرض أو كارت ائتمان.</div></div>
+<div class="card fc rv"><div class="ico v"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-piggy-bank"/></svg></div><div class="ct">عايز تحوّش ومش عارف</div><div class="cd">حط هدف وحدّد ميزانية لكل قسم، وتابع اللي وفّرته واللي فاضلك تصرفه.</div></div>
+</div>
+</section>
+
+<!-- SPOTLIGHT -->
+<section class="wrap sec" id="features">
+<h2 class="h2 rv">كل اللي محتاجه في مكان واحد</h2>
+<div>
+<div class="spot rv"><div class="spot-txt"><span class="tag">نظرة عامة</span><h3 class="ct" style="margin:0;font-size:clamp(26px,3.4vw,36px)">اعرف هتصرف كام آخر الشهر</h3><ul class="ticks"><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check-circle"/></svg>مصروفك متقسّم حسب القسم من أول نظرة</li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check-circle"/></svg>توقّع لآخر الشهر من متوسط مصروفك اليومي</li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check-circle"/></svg>كاش وبنك ومحفظة، ورصيد كل حساب لوحده</li></ul></div><div class="spot-img"><img src="assets/bf164ebc8ca9374aa9b80fcb32e4a78a.png" alt="المصروف المتوقع آخر الشهر في Pocket" loading="lazy"></div></div>
+<div class="spot rv"><div class="spot-txt"><span class="tag">فواتير وأقساط</span><h3 class="ct" style="margin:0;font-size:clamp(26px,3.4vw,36px)">ولا ميعاد يفوتك</h3><ul class="ticks"><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check-circle"/></svg>كل الفواتير والاشتراكات والأقساط الجاية في قايمة واحدة</li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check-circle"/></svg>تعرف كل قسط فاضل منه كام</li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check-circle"/></svg>تسجّل الدفع بضغطة</li></ul></div><div class="spot-img"><img src="assets/26f5185f366fcfaf3f7e96f647166a29.png" alt="المدفوعات القادمة في Pocket" loading="lazy"></div></div>
+<div class="spot rv"><div class="spot-txt"><span class="tag">ميزانية وادخار</span><h3 class="ct" style="margin:0;font-size:clamp(26px,3.4vw,36px)">حط حدود، وحقق أهدافك</h3><ul class="ticks"><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check-circle"/></svg>حد شهري لكل قسم، وتشوف اللي فاضل</li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check-circle"/></svg>أهداف ادخار بنسبة واضحة للي وفّرته</li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check-circle"/></svg>تقارير تفهم منها شهرك</li></ul></div><div class="spot-img"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="أهداف الادخار في Pocket" loading="lazy" style="width:min(280px,100%)"></div></div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="wrap sec" id="how">
+<h2 class="h2 rv">تبدأ في ٣ خطوات</h2>
+<p class="lead rv">من غير تحميل ولا تعقيد. بيفتح من المتصفح على الموبايل أو الكمبيوتر.</p>
+<ol class="steps" style="list-style:none;margin:0;padding:0">
+<li class="card rv step"><div class="num">١</div><div class="ct">اعمل حسابك</div><div class="cd">بإيميلك في أقل من دقيقة.</div></li>
+<li class="card rv step"><div class="num">٢</div><div class="ct">ضيف حساباتك</div><div class="cd">الكاش والبنك والمحفظة، ورصيد كل واحد.</div></li>
+<li class="card rv step"><div class="num">٣</div><div class="ct">سجّل أول مصروف</div><div class="cd">وابدأ تشوف فلوسك بتروح فين من النهاردة.</div></li>
+</ol>
+</section>
+
+<!-- PLANS -->
+<section class="wrap sec" id="plus">
+<h2 class="h2 rv">ابدأ مجانًا، وطوّر لما تحب</h2>
+<p class="lead rv">أغلب Pocket مجاني. وPocket Plus بيضيف حاجات أكتر للي عايز يوفّر وقته.</p>
+<div class="plans">
+<div class="plan plan-free rv"><div class="plan-name"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-wallet"/></svg>مجاني</div><div class="plan-sub">كل اللي محتاجه عشان تتابع فلوسك.</div>
+<ul class="ticks"><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check"/></svg>المعاملات والحسابات</li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check"/></svg>الميزانيات وأهداف الادخار</li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check"/></svg>الاشتراكات والفواتير</li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check"/></svg>الديون والأقساط</li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-check"/></svg>التقارير والإحصائيات</li></ul>
+<a class="btn btn-sm" style="align-self:flex-start;margin-top:auto" href="https://pocket-egypt.com/?from=landing">ابدأ مجانًا<svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-arrow-left"/></svg></a></div>
+<div class="plan plan-plus rv"><div class="plan-name"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-crown-simple"/></svg>Pocket Plus</div><span class="trial">جرّبه ١٤ يوم مجانًا</span>
+<ul class="ticks"><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-chat-circle-text"/></svg><span><b style="color:#fff">رسايل البنك:</b> موبايلك يبعت رسالة البنك لـPocket، وهو يجهّز المعاملة وإنت توافق عليها.</span></li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-car"/></svg><span><b style="color:#fff">العربيات:</b> البنزين والصيانة ومصاريف كل عربية.</span></li><li><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-sparkle"/></svg><span><b style="color:#fff">الشات:</b> اسأل عن مصروفك وخد إجابة على طول.</span></li></ul>
+<div class="plan-note">الدفع بإنستاباي أو المحفظة من جوه الأبلكيشن، وتقدر تشوف الأسعار في صفحة Pocket Plus.</div></div>
+</div>
+</section>
+
+<!-- PRIVACY -->
+<section class="wrap sec" id="privacy">
+<h2 class="h2 rv">فلوسك تخصك إنت بس</h2>
+<p class="lead rv">عارفين إن بيانات الفلوس حساسة، فعملنا Pocket على الأساس ده.</p>
+<div class="grid">
+<div class="card rv"><div class="ico s"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-lock-key"/></svg></div><div class="ct">محدش يشوف بياناتك</div><div class="cd">كل حساب مقفول على صاحبه، ومحدش غيرك يقدر يفتح معاملاتك.</div></div>
+<div class="card rv"><div class="ico s"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-bank"/></svg></div><div class="ct">مش بنطلب باسورد البنك</div><div class="cd">Pocket مش بيدخل على حسابك في البنك. إنت اللي بتسجّل، أو موبايلك بيبعت الرسالة وإنت توافق.</div></div>
+<div class="card rv"><div class="ico s"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-shield-check"/></svg></div><div class="ct">بياناتك مش للبيع</div><div class="cd">مش بنبيع بياناتك لحد، ومش بنعرض إعلانات.</div></div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="wrap sec" id="faq">
+<h2 class="h2 rv">أسئلة بتتسأل كتير</h2>
+<div class="faq" style="margin-top:32px">
+<details><summary>هو Pocket مجاني؟<svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-plus"/></svg></summary><p>أيوه، أغلب الصفحات مجانية. فيه حاجات زيادة في Pocket Plus، وتقدر تجربها ١٤ يوم مجانًا قبل ما تدفع.</p></details>
+<details><summary>محتاج أنزّل أبلكيشن؟<svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-plus"/></svg></summary><p>لأ، بيفتح من المتصفح على الموبايل أو الكمبيوتر. ادخل على <a href="https://pocket-egypt.com/?from=landing">pocket-egypt.com</a> واعمل حسابك.</p></details>
+<details><summary>بياناتي في أمان؟<svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-plus"/></svg></summary><p>أيوه. كل حساب مقفول على صاحبه، ومش بنطلب باسورد البنك، ومش بنبيع بياناتك لحد.</p></details>
+<details><summary>إزاي أدفع لـPocket Plus؟<svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-plus"/></svg></summary><p>من صفحة Pocket Plus جوه الأبلكيشن، بإنستاباي أو المحفظة. والاشتراك بيتفعّل أول ما الدفع يوصل.</p></details>
+<details><summary>لو عندي سؤال أو مشكلة؟<svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-plus"/></svg></summary><p>ابعتلنا على <a href="mailto:pocket.egypt.app@gmail.com">pocket.egypt.app@gmail.com</a> أو كلمنا على إنستجرام أو فيسبوك.</p></details>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="rv" style="position:relative;max-width:1200px;margin:96px auto 64px;padding:56px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px;background:linear-gradient(135deg,var(--hero-from),var(--hero-to));border-radius:40px;box-sizing:border-box;width:calc(100% - 48px)">
+<div style="font-size:clamp(36px,5vw,56px);font-weight:800">مصروفك كله في جيبك</div>
+<div style="font-size:24px;color:#e6ebff">ابدأ تتابع فلوسك من النهاردة. مجانًا.</div>
+<a class="btn btn-light" href="https://pocket-egypt.com/?from=landing">جرّبه مجانًا<svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-arrow-left"/></svg></a>
+</section>
+
+<footer class="foot">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><img src="assets/aa2f7f7faf40cfc7f33b654d1dbabd37.svg" alt="" style="width:34px;height:34px"><span style="font-family:Sora,sans-serif;font-weight:800;font-size:24px;color:#fff;letter-spacing:-1px;direction:ltr">Pocket</span></div>
+<div class="links">
+<a href="https://www.instagram.com/pocket.egypt" target="_blank" rel="noopener"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-instagram-logo"/></svg><span>إنستجرام</span></a>
+<a href="mailto:pocket.egypt.app@gmail.com"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-envelope-simple"/></svg><span style="direction:ltr">pocket.egypt.app@gmail.com</span></a>
+</div>
+</div>
+<a href="https://elitetechegy.com" target="_blank" rel="noopener" style="color:#a2abc0;font-size:16px;direction:ltr;font-family:Manrope,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:44px">Powered by <b style="color:#fff;font-weight:800">elitetechegy.com</b><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-arrow-up-right"/></svg></a>
+</footer>
+</main>
+<script>
+/* Pause / play the phones strip */
+(function(){var mq=document.getElementById('mq'),b=document.getElementById('mqBtn');if(!mq||!b)return;
+b.addEventListener('click',function(){var p=mq.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.querySelector('span').textContent=p?'شغّل الصور':'وقّف الصور';});})();
+</script>
 <script>
 /* Anonymous scroll and button counts for Vercel Analytics (no personal data).
    Each one shows in Vercel as a page like /landing/scroll-50 or /landing/cta-hero. */
@@ -63,12 +255,12 @@ body{margin:0}a{text-decoration:none}
   var marks=[25,50,75,100];
   function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;var pct=Math.round(scrollY/h*100);marks.forEach(function(m){if(pct>=m-2)pv('/landing/scroll-'+m);});}
   addEventListener('scroll',onScroll,{passive:true});
-  var heads=document.querySelectorAll('h1,h2');
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pv('/landing/saw-'+(e.target.tagName==='H1'?'hero':'features'));io.unobserve(e.target);}});},{threshold:.6});heads.forEach(function(h){io.observe(h);});}
-  var ctas=document.querySelectorAll('a[href*="pocket-egypt.com"]');
-  var names=['top','hero','bottom'];
-  ctas.forEach(function(a,i){a.addEventListener('click',function(){pv('/landing/cta-'+(names[i]||('button-'+(i+1))));});});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pv('/landing/saw-'+(e.target.id||'section'));io.unobserve(e.target);}});},{threshold:.4});document.querySelectorAll('#top,#why,#features,#how,#plus,#privacy,#faq').forEach(function(s){io.observe(s);});}
+  var names=['top','hero','plan-free','faq','bottom'];
+  document.querySelectorAll('a[href*="pocket-egypt.com/?from=landing"]').forEach(function(a,i){a.addEventListener('click',function(){pv('/landing/cta-'+(names[i]||('button-'+(i+1))));});});
+  document.querySelectorAll('details').forEach(function(d,i){d.addEventListener('toggle',function(){if(d.open)pv('/landing/faq-'+(i+1));});});
   var elite=document.querySelector('a[href*="elitetechegy.com"]');if(elite)elite.addEventListener('click',function(){pv('/landing/elite-link');});
+  document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){pv('/landing/social-'+(a.href.indexOf('instagram')>-1?'instagram':a.href.indexOf('facebook')>-1?'facebook':'email'));});});
 })();
 </script>
 </body>
