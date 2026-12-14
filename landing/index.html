@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket — مصروفك كله في جيبك</title>
@@ -43,7 +44,15 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
 @keyframes reveal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@supports (animation-timeline:view()){.rv{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+.js .rv{opacity:0;transform:translateY(48px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .spot .spot-img{opacity:0;transform:translateX(-80px) scale(.94);transition:opacity 1s .15s,transform 1s .15s cubic-bezier(.2,.7,.2,1)}
+.js .spot:nth-child(even) .spot-img{transform:translateX(80px) scale(.94)}
+.js .spot.in .spot-img{opacity:1;transform:none}
+.js .spot .ticks li{opacity:0;transform:translateX(24px);transition:opacity .6s,transform .6s}
+.js .spot.in .ticks li{opacity:1;transform:none}
+.js .spot.in .ticks li:nth-child(2){transition-delay:.12s}.js .spot.in .ticks li:nth-child(3){transition-delay:.24s}
+.bar{position:fixed;top:0;right:0;height:3px;width:100%;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,var(--brand),var(--gold));z-index:20}
 /* Header */
 .top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;background:rgba(11,15,30,.82);backdrop-filter:blur(14px)}
 .top .wrap{display:flex;gap:16px;justify-content:space-between;align-items:center;min-height:76px}
@@ -69,9 +78,27 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .p-side{width:230px;height:480px;border:6px solid #1b2140;opacity:.85}
 .p-main{width:290px;height:600px;border:8px solid var(--ink-2);box-shadow:0 0 140px rgba(49,87,246,.5);animation-delay:.2s!important}
 .p-side:last-child{animation-delay:.35s}
+/* Moving screenshots */
+.mq{position:relative;overflow:hidden;direction:ltr;padding:24px 0 8px;margin-top:96px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:32px;width:max-content;animation:mq 45s linear infinite}
+.mq:hover .mq-track,.mq:focus-within .mq-track,.mq.paused .mq-track{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.shot{margin:0;width:240px;display:flex;flex-direction:column;align-items:center;gap:16px;transition:transform .35s}
+.shot:hover{transform:translateY(-10px)}
+.shot-f{width:240px;height:500px;border-radius:36px;background:#0a0a10;border:6px solid #1b2140;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);transition:border-color .35s,box-shadow .35s}
+.shot:hover .shot-f{border-color:rgba(233,216,166,.6);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 60px rgba(233,216,166,.18)}
+.shot-f img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot figcaption{direction:rtl;font-size:17px;font-weight:700;color:var(--text-2)}
+.mq-btn{display:flex;margin:24px auto 0;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);color:var(--text-3);font-family:Cairo,sans-serif;font-size:15px;border-radius:99px;padding:10px 20px;min-height:44px;cursor:pointer}
+.mq-btn:hover{color:#fff;border-color:rgba(255,255,255,.25)}
 /* Numbered strip */
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.nums>div{background:var(--panel);padding:36px;display:flex;flex-direction:column;gap:10px}
+.nums>div{background:var(--panel);padding:36px;display:flex;flex-direction:column;gap:12px;position:relative;transition:background .3s}
+.nums>div:hover{background:var(--panel-2)}
+.nums>div::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s}
+.nums>div:hover::after{transform:scaleX(1)}
+.nums .row{display:flex;justify-content:space-between;align-items:center}
+.nums .ico{width:46px;height:46px;font-size:23px;border-radius:14px}
 .n{font-family:Sora,sans-serif;color:var(--gold);font-size:15px;letter-spacing:1px}
 .t{font-size:22px;font-weight:800}
 .d{font-size:17px;line-height:1.75;color:var(--text-3)}
@@ -89,12 +116,18 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .ticks .ph{font-size:21px;color:var(--gold);margin-top:5px}
 /* Steps */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s,background .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(233,216,166,.35);background:var(--panel-2)}
+.steps.flow{position:relative}
+.steps.flow::before{content:"";position:absolute;top:56px;right:16%;left:16%;height:1px;background:linear-gradient(90deg,transparent,rgba(233,216,166,.5),transparent)}
+.steps.flow .step-n{background:var(--bg);position:relative}
 .step-n{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:Sora,Cairo,sans-serif;font-weight:800;font-size:20px}
 .ico{width:52px;height:52px;border-radius:16px;background:rgba(233,216,166,.1);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:26px}
 /* Plans */
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px;align-items:stretch}
-.plan{border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:22px}
+.plan{border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:22px;transition:transform .3s}.plan:hover{transform:translateY(-6px)}
+.plan-plus{position:relative;overflow:hidden}.plan-plus::before{content:"";position:absolute;top:-40%;left:-30%;width:60%;height:180%;background:linear-gradient(90deg,transparent,rgba(233,216,166,.08),transparent);transform:rotate(20deg);animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
 .plan-free{background:var(--panel);border:1px solid var(--line)}
 .plan-plus{background:linear-gradient(160deg,var(--ink-2),var(--ink));border:1px solid rgba(233,216,166,.45);box-shadow:0 30px 90px rgba(49,87,246,.18)}
 .plan-name{display:flex;align-items:center;gap:12px;font-family:Sora,Cairo,sans-serif;font-size:32px;font-weight:800}
@@ -126,7 +159,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .links .ph{font-size:21px}
 .elite{color:#a2abc0;font-size:15px;direction:ltr;font-family:Manrope,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .elite b{color:#fff}
-@media (max-width:760px){.nav a.l{display:none}.p-side{display:none}.p-main{width:250px;height:520px}.hero{padding-top:64px}.sec{padding-top:80px}.plan,.card,.nums>div{padding:26px}.btn{font-size:19px;padding:16px 32px}.final{margin-top:80px;padding:52px 20px}}
+@media (max-width:760px){.steps.flow::before{display:none}.mq{margin-top:64px}.shot,.shot-f{width:200px}.shot-f{height:420px}.nav a.l{display:none}.p-side{display:none}.p-main{width:250px;height:520px}.hero{padding-top:64px}.sec{padding-top:80px}.plan,.card,.nums>div{padding:26px}.btn{font-size:19px;padding:16px 32px}.final{margin-top:80px;padding:52px 20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!-- Vercel Web Analytics -->
@@ -134,7 +167,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-bank" viewBox="0 0 256 256"><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></symbol><symbol id="i-car" viewBox="0 0 256 256"><path d="M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM64,200H40V184H64Zm128,0V184h24v16Zm24-32H40V120H216ZM56,144a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16H64A8,8,0,0,1,56,144Zm112,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,144Z"/></symbol><symbol id="i-chat-circle-text" viewBox="0 0 256 256"><path d="M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol><symbol id="i-crown-simple" viewBox="0 0 256 256"><path d="M230.9,73.6A15.85,15.85,0,0,0,212,77.39l-33.67,36.29-35.8-80.29a1,1,0,0,1,0-.1,16,16,0,0,0-29.06,0,1,1,0,0,1,0,.1l-35.8,80.29L44,77.39A16,16,0,0,0,16.25,90.81c0,.11,0,.21.07.32L39,195a16,16,0,0,0,15.72,13H201.29A16,16,0,0,0,217,195L239.68,91.13c0-.11,0-.21.07-.32A15.85,15.85,0,0,0,230.9,73.6ZM201.35,191.68l-.06.32H54.71l-.06-.32L32,88l.14.16,42,45.24a8,8,0,0,0,13.18-2.18L128,40l40.69,91.25a8,8,0,0,0,13.18,2.18l42-45.24L224,88Z"/></symbol><symbol id="i-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="i-instagram-logo" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol><symbol id="i-lock-key" viewBox="0 0 256 256"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-shield-check" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol><symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol><symbol id="i-wallet" viewBox="0 0 256 256"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-bank" viewBox="0 0 256 256"><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></symbol><symbol id="i-car" viewBox="0 0 256 256"><path d="M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM64,200H40V184H64Zm128,0V184h24v16Zm24-32H40V120H216ZM56,144a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16H64A8,8,0,0,1,56,144Zm112,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,144Z"/></symbol><symbol id="i-chat-circle-text" viewBox="0 0 256 256"><path d="M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol><symbol id="i-crown-simple" viewBox="0 0 256 256"><path d="M230.9,73.6A15.85,15.85,0,0,0,212,77.39l-33.67,36.29-35.8-80.29a1,1,0,0,1,0-.1,16,16,0,0,0-29.06,0,1,1,0,0,1,0,.1l-35.8,80.29L44,77.39A16,16,0,0,0,16.25,90.81c0,.11,0,.21.07.32L39,195a16,16,0,0,0,15.72,13H201.29A16,16,0,0,0,217,195L239.68,91.13c0-.11,0-.21.07-.32A15.85,15.85,0,0,0,230.9,73.6ZM201.35,191.68l-.06.32H54.71l-.06-.32L32,88l.14.16,42,45.24a8,8,0,0,0,13.18-2.18L128,40l40.69,91.25a8,8,0,0,0,13.18,2.18l42-45.24L224,88Z"/></symbol><symbol id="i-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="i-hand-coins" viewBox="0 0 256 256"><path d="M230.33,141.06a24.43,24.43,0,0,0-21.24-4.23l-41.84,9.62A28,28,0,0,0,140,112H89.94a31.82,31.82,0,0,0-22.63,9.37L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9ZM164,96a36,36,0,0,0,5.9-.48,36,36,0,1,0,28.22-47A36,36,0,1,0,164,96Zm60-12a20,20,0,1,1-20-20A20,20,0,0,1,224,84ZM164,40a20,20,0,0,1,19.25,14.61,36,36,0,0,0-15,24.93A20.42,20.42,0,0,1,164,80a20,20,0,0,1,0-40Z"/></symbol><symbol id="i-instagram-logo" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol><symbol id="i-lock-key" viewBox="0 0 256 256"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol><symbol id="i-pause" viewBox="0 0 256 256"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></symbol><symbol id="i-piggy-bank" viewBox="0 0 256 256"><path d="M192,116a12,12,0,1,1-12-12A12,12,0,0,1,192,116ZM152,64H112a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm96,48v32a24,24,0,0,1-24,24h-2.36l-16.21,45.38A16,16,0,0,1,190.36,224H177.64a16,16,0,0,1-15.07-10.62L160.65,208h-57.3l-1.92,5.38A16,16,0,0,1,86.36,224H73.64a16,16,0,0,1-15.07-10.62L46,178.22a87.69,87.69,0,0,1-21.44-48.38A16,16,0,0,0,16,144a8,8,0,0,1-16,0,32,32,0,0,1,24.28-31A88.12,88.12,0,0,1,112,32H216a8,8,0,0,1,0,16H194.61a87.93,87.93,0,0,1,30.17,37c.43,1,.85,2,1.25,3A24,24,0,0,1,248,112Zm-16,0a8,8,0,0,0-8-8h-3.66a8,8,0,0,1-7.64-5.6A71.9,71.9,0,0,0,144,48H112A72,72,0,0,0,58.91,168.64a8,8,0,0,1,1.64,2.71L73.64,208H86.36l3.82-10.69A8,8,0,0,1,97.71,192h68.58a8,8,0,0,1,7.53,5.31L177.64,208h12.72l18.11-50.69A8,8,0,0,1,216,152h8a8,8,0,0,0,8-8Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-question" viewBox="0 0 256 256"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol><symbol id="i-receipt" viewBox="0 0 256 256"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></symbol><symbol id="i-shield-check" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol><symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol><symbol id="i-wallet" viewBox="0 0 256 256"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></symbol></svg>
+<div class="bar" id="bar" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="#top" aria-label="Pocket"><img src="assets/aa2f7f7faf40cfc7f33b654d1dbabd37.svg" alt="" width="32" height="32"><span>Pocket</span></a>
 <nav class="nav" aria-label="روابط الصفحة"><a class="l" href="#features">المميزات</a><a class="l" href="#plus">Pocket Plus</a><a class="l" href="#faq">أسئلة</a><a class="btn btn-ghost btn-sm" href="https://pocket-egypt.com/?from=landing">جرّبه مجانًا</a></nav>
@@ -154,6 +188,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 <figure class="p-main"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="شاشة Pocket الرئيسية"></figure>
 <figure class="p-side"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="الميزانيات في Pocket"></figure>
 </div>
+<div class="mq" id="mq" tabindex="0" aria-label="صور من Pocket"><div class="mq-track">
+<figure class="shot"><div class="shot-f"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="أهداف الادخار" loading="lazy"></div><figcaption>أهداف الادخار</figcaption></figure><figure class="shot"><div class="shot-f"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="الميزانيات" loading="lazy"></div><figcaption>الميزانيات</figcaption></figure><figure class="shot"><div class="shot-f"><img src="assets/dcc97126ee417cbb23082841a45660f5.png" alt="المعاملات" loading="lazy"></div><figcaption>المعاملات</figcaption></figure><figure class="shot"><div class="shot-f"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="الشاشة الرئيسية" loading="lazy"></div><figcaption>الشاشة الرئيسية</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="" loading="lazy"></div><figcaption>أهداف الادخار</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="" loading="lazy"></div><figcaption>الميزانيات</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/dcc97126ee417cbb23082841a45660f5.png" alt="" loading="lazy"></div><figcaption>المعاملات</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="" loading="lazy"></div><figcaption>الشاشة الرئيسية</figcaption></figure>
+</div></div>
+<button type="button" class="mq-btn" id="mqBtn" aria-pressed="false"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-pause"/></svg><span>وقّف الصور</span></button>
 </section>
 
 <section class="wrap sec" id="why">
@@ -161,10 +199,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 <h2 class="h2 rv">الشهر بيخلص قبل المرتب؟</h2>
 <p class="lead rv">مش لوحدك. Pocket معمول للحاجات اللي بتضيّع فلوسنا كل شهر.</p>
 <div class="nums rv">
-<div><span class="n">01</span><span class="t">"الفلوس راحت فين؟"</span><span class="d">كل مصروف بيتقسّم حسب القسم، وتشوف فين أكتر حاجة بتصرف عليها.</span></div>
-<div><span class="n">02</span><span class="t">اشتراكات بتتخصم وإنت ناسي</span><span class="d">سجّلها مرة واحدة، وPocket يوريك ميعاد كل واحدة قبل ما تيجي.</span></div>
-<div><span class="n">03</span><span class="t">أقساط وديون كتير</span><span class="d">كل قسط بميعاده واللي اتدفع واللي فاضل، قسط موبايل أو قرض أو كارت.</span></div>
-<div><span class="n">04</span><span class="t">عايز تحوّش ومش عارف</span><span class="d">حط هدف وحدّد ميزانية لكل قسم، وتابع اللي وفّرته.</span></div>
+<div><div class="row"><span class="n">01</span><span class="ico"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-question"/></svg></span></div><span class="t">"الفلوس راحت فين؟"</span><span class="d">كل مصروف بيتقسّم حسب القسم، وتشوف فين أكتر حاجة بتصرف عليها.</span></div>
+<div><div class="row"><span class="n">02</span><span class="ico"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-receipt"/></svg></span></div><span class="t">اشتراكات بتتخصم وإنت ناسي</span><span class="d">سجّلها مرة واحدة، وPocket يوريك ميعاد كل واحدة قبل ما تيجي.</span></div>
+<div><div class="row"><span class="n">03</span><span class="ico"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-hand-coins"/></svg></span></div><span class="t">أقساط وديون كتير</span><span class="d">كل قسط بميعاده واللي اتدفع واللي فاضل، قسط موبايل أو قرض أو كارت.</span></div>
+<div><div class="row"><span class="n">04</span><span class="ico"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-piggy-bank"/></svg></span></div><span class="t">عايز تحوّش ومش عارف</span><span class="d">حط هدف وحدّد ميزانية لكل قسم، وتابع اللي وفّرته.</span></div>
 </div>
 </section>
 
@@ -182,7 +220,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 <span class="eyebrow rv">بيشتغل إزاي</span>
 <h2 class="h2 rv">تبدأ في ٣ خطوات</h2>
 <p class="lead rv">من غير تحميل ولا تعقيد. بيفتح من المتصفح على الموبايل أو الكمبيوتر.</p>
-<ol class="steps">
+<ol class="steps flow">
 <li class="card rv"><span class="step-n">١</span><span class="t">اعمل حسابك</span><span class="d">بإيميلك في أقل من دقيقة.</span></li>
 <li class="card rv"><span class="step-n">٢</span><span class="t">ضيف حساباتك</span><span class="d">الكاش والبنك والمحفظة، ورصيد كل واحد.</span></li>
 <li class="card rv"><span class="step-n">٣</span><span class="t">سجّل أول مصروف</span><span class="d">وابدأ تشوف فلوسك بتروح فين من النهاردة.</span></li>
@@ -243,6 +281,23 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 </div>
 <a class="elite" href="https://elitetechegy.com" target="_blank" rel="noopener">Powered by <b>elitetechegy.com</b><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-arrow-up-right"/></svg></a>
 </div></footer>
+<script>
+(function(){
+  /* Reveal on scroll, with a small stagger inside each group */
+  var els=document.querySelectorAll('.rv,.spot');
+  document.querySelectorAll('.nums>div,.steps>.card,.plans>.plan,.faq>details').forEach(function(el,i,all){var idx=Array.prototype.indexOf.call(el.parentNode.children,el);el.classList.add('rv');el.style.setProperty('--d',(idx*0.1)+'s');});
+  els=document.querySelectorAll('.rv,.spot');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});}
+  /* Reading progress bar + phones lift a little as you scroll */
+  var bar=document.getElementById('bar'),side=document.querySelectorAll('.p-side'),main=document.querySelector('.p-main'),tick=false;
+  function upd(){tick=false;var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';var y=Math.min(scrollY,700);if(main)main.style.translate='0 '+(-y*0.08)+'px';side.forEach(function(s){s.style.translate='0 '+(-y*0.16)+'px'});}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  /* Pause / play the moving screenshots */
+  var mq=document.getElementById('mq'),b=document.getElementById('mqBtn');
+  if(mq&&b)b.addEventListener('click',function(){var p=mq.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.querySelector('span').textContent=p?'شغّل الصور':'وقّف الصور';});
+})();
+</script>
 <script>
 /* Anonymous scroll and button counts for Vercel Analytics (no personal data). */
 (function(){
