@@ -79,7 +79,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .p-main{width:290px;height:600px;border:8px solid var(--ink-2);box-shadow:0 0 140px rgba(49,87,246,.5);animation-delay:.2s!important}
 .p-side:last-child{animation-delay:.35s}
 /* Moving screenshots */
-.mq{position:relative;overflow:hidden;direction:ltr;padding:24px 0 8px;margin-top:180px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{position:relative;overflow:hidden;direction:ltr;padding:24px 0 8px;margin-top:112px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq-track{display:flex;gap:32px;width:max-content;animation:mq 45s linear infinite}
 .mq:hover .mq-track,.mq:focus-within .mq-track,.mq.paused .mq-track{animation-play-state:paused}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -159,7 +159,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .links .ph{font-size:21px}
 .elite{color:#a2abc0;font-size:15px;direction:ltr;font-family:Manrope,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .elite b{color:#fff}
-@media (max-width:760px){.steps.flow::before{display:none}.mq{margin-top:110px}.shot,.shot-f{width:200px}.shot-f{height:420px}.nav a.l{display:none}.p-side{display:none}.p-main{width:250px;height:520px}.hero{padding-top:64px}.sec{padding-top:80px}.plan,.card,.nums>div{padding:26px}.btn{font-size:19px;padding:16px 32px}.final{margin-top:80px;padding:52px 20px}}
+@media (max-width:760px){.steps.flow::before{display:none}.mq{margin-top:80px}.shot,.shot-f{width:200px}.shot-f{height:420px}.nav a.l{display:none}.p-side{display:none}.p-main{width:250px;height:520px}.hero{padding-top:64px}.sec{padding-top:80px}.plan,.card,.nums>div{padding:26px}.btn{font-size:19px;padding:16px 32px}.final{margin-top:80px;padding:52px 20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!-- Vercel Web Analytics -->
@@ -188,9 +188,6 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 <figure class="p-main"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="شاشة Pocket الرئيسية"></figure>
 <figure class="p-side"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="الميزانيات في Pocket"></figure>
 </div>
-<div class="mq" id="mq" tabindex="0" aria-label="صور من Pocket"><div class="mq-track">
-<figure class="shot"><div class="shot-f"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="أهداف الادخار" loading="lazy"></div><figcaption>أهداف الادخار</figcaption></figure><figure class="shot"><div class="shot-f"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="الميزانيات" loading="lazy"></div><figcaption>الميزانيات</figcaption></figure><figure class="shot"><div class="shot-f"><img src="assets/dcc97126ee417cbb23082841a45660f5.png" alt="المعاملات" loading="lazy"></div><figcaption>المعاملات</figcaption></figure><figure class="shot"><div class="shot-f"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="الشاشة الرئيسية" loading="lazy"></div><figcaption>الشاشة الرئيسية</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="" loading="lazy"></div><figcaption>أهداف الادخار</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="" loading="lazy"></div><figcaption>الميزانيات</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/dcc97126ee417cbb23082841a45660f5.png" alt="" loading="lazy"></div><figcaption>المعاملات</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="" loading="lazy"></div><figcaption>الشاشة الرئيسية</figcaption></figure>
-</div></div>
 </section>
 
 <section class="wrap sec" id="why">
@@ -204,6 +201,12 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 <div><div class="row"><span class="n">04</span><span class="ico"><svg class="ph" aria-hidden="true" focusable="false" fill="currentColor"><use href="#i-piggy-bank"/></svg></span></div><span class="t">عايز تحوّش ومش عارف</span><span class="d">حط هدف وحدّد ميزانية لكل قسم، وتابع اللي وفّرته.</span></div>
 </div>
 </section>
+<section aria-label="صور من Pocket">
+<div class="mq" id="mq" tabindex="0" aria-label="صور من Pocket"><div class="mq-track">
+<figure class="shot"><div class="shot-f"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="أهداف الادخار" loading="lazy"></div><figcaption>أهداف الادخار</figcaption></figure><figure class="shot"><div class="shot-f"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="الميزانيات" loading="lazy"></div><figcaption>الميزانيات</figcaption></figure><figure class="shot"><div class="shot-f"><img src="assets/dcc97126ee417cbb23082841a45660f5.png" alt="المعاملات" loading="lazy"></div><figcaption>المعاملات</figcaption></figure><figure class="shot"><div class="shot-f"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="الشاشة الرئيسية" loading="lazy"></div><figcaption>الشاشة الرئيسية</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/b147194c37fdcabe731454741cd49236.png" alt="" loading="lazy"></div><figcaption>أهداف الادخار</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/a465d69d701301fb35590905e64686b7.png" alt="" loading="lazy"></div><figcaption>الميزانيات</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/dcc97126ee417cbb23082841a45660f5.png" alt="" loading="lazy"></div><figcaption>المعاملات</figcaption></figure><figure class="shot" aria-hidden="true"><div class="shot-f"><img src="assets/f134c67fe016799f50ad59ab0e944f18.png" alt="" loading="lazy"></div><figcaption>الشاشة الرئيسية</figcaption></figure>
+</div></div>
+</section>
+
 
 <section class="wrap sec" id="features">
 <span class="eyebrow rv">المميزات</span>
