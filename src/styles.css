@@ -1906,4 +1906,7 @@ body, button, input, select, textarea, table, h1, h2, h3, h4, .page-title, .sect
 .am-request-area .access-request-controls select{max-width:none;width:100%}}
 
 /* Sticky top bar */
-.main-area>.topbar{position:sticky;top:0;z-index:80}
+.main-area>.topbar{position:fixed;top:0;right:0;width:inherit;z-index:80;transition:width .18s ease}
+.main-area{padding-top:68px}
+@media(max-width:680px){.main-area{padding-top:58px}}
+.app-shell[dir="rtl"] .main-area>.topbar{right:auto;left:0}
