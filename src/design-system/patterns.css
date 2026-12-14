@@ -1081,3 +1081,5 @@ tr[data-focus].is-focused{outline-offset:-2px}
 @keyframes focusFlash{0%,30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ds-brand,#3157f6) 22%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){[data-focus].is-focused{animation:none}}
 
+
+.status-tag.status-bad{background:var(--ds-danger-soft,#fde8e8);color:var(--ds-danger,#c0392b)}
