@@ -18,3 +18,6 @@ createRoot(document.getElementById('root')).render(<ErrorBoundary><App /><Analyt
 import './styles/dark-contrast.css';
 import './styles/actions.css';
 import './styles/vehicles-motion.css';
+import './styles/rtl.css';
+import { startI18n } from './lib/i18n.js';
+startI18n();

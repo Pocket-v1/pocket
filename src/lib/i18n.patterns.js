@@ -1,0 +1,35 @@
+// Dynamic strings (numbers, dates) that can't be exact dictionary keys.
+const MON={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر',January:'يناير',February:'فبراير',March:'مارس',April:'أبريل',June:'يونيو',July:'يوليو',August:'أغسطس',September:'سبتمبر',October:'أكتوبر',November:'نوفمبر',December:'ديسمبر'};
+const M='(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December)';
+const date=(d,m,y)=>`${d?d+' ':''}${MON[m]}${y?' '+y:''}`;
+export const AR_PATTERNS=[
+  [new RegExp(`^(\\d{1,2}) ${M}(?: (\\d{4}))?$`),m=>date(m[1],m[2],m[3])],
+  [new RegExp(`^${M} (\\d{4})$`),m=>date('',m[1],m[2])],
+  [new RegExp(`^${M} (\\d{1,2}), (\\d{4})$`),m=>date(m[2],m[1],m[3])],
+  [new RegExp(`^Due (\\d{1,2}) ${M}(?: (\\d{4}))?$`),m=>'مستحق '+date(m[1],m[2],m[3])],
+  [new RegExp(`^Pay by (\\d{1,2}) ${M}(?: (\\d{4}))?$`),m=>'ادفع قبل '+date(m[1],m[2],m[3])],
+  [/^(Pause|Edit|Delete) (.+)$/,m=>({Pause:'إيقاف',Edit:'تعديل',Delete:'حذف'}[m[1]])+' '+m[2]],
+  [/^Set (.+) as default account$/,m=>`اجعل ${m[1]} الحساب الافتراضي`],
+  [/^Bank SMS for (.+)$/,m=>`رسائل البنك لـ ${m[1]}`],
+  [/^(\d+) of (\d+) done — each step takes under a minute\.$/,m=>`${m[1]} من ${m[2]} — كل خطوة أقل من دقيقة.`],
+  [/^(\d+) payments? due in the next 7 days$/,m=>`${m[1]} دفعة مستحقة خلال 7 أيام`],
+  [/^(\d+) unpaid · next: (.+), due (.+)$/,m=>`${m[1]} مش مدفوعة · الجاية: ${m[2]}، مستحقة ${m[3]}`],
+  [/^(\d+)% so far in (\d{4})$/,m=>`${m[1]}% لحد دلوقتي في ${m[2]}`],
+  [/^(.+) is your largest spending category at (.+)\.$/,m=>`${m[1]} أكبر فئة صرف عندك بـ ${m[2]}.`],
+  [/^(EGP [\d,.]+) in total · (.+)$/,m=>`${m[1]} إجمالي · ${m[2]}`],
+  [/^(\d+) alerts?$/,m=>`${m[1]} تنبيه`],
+  [/^(\d+) active$/,m=>`${m[1]} نشط`],
+  [/^In (\d+) days?$/i,m=>`بعد ${m[1]} يوم`],
+  [/^in (\d+) days?$/,m=>`بعد ${m[1]} يوم`],
+  [/^(\d+) days? ago$/,m=>`من ${m[1]} يوم`],
+  [/^(\d+) days? left$/,m=>`فاضل ${m[1]} يوم`],
+  [/^(\d+) min ago$/,m=>`من ${m[1]} دقيقة`],
+  [/^(\d+) unread$/,m=>`${m[1]} غير مقروء`],
+  [/^(\d+) transactions?$/,m=>`${m[1]} معاملة`],
+  [/^(\d+) accounts?$/,m=>`${m[1]} حساب`],
+  [/^(\d+) subcategor(y|ies)$/,m=>`${m[1]} فئة فرعية`],
+  [/^(\d+) categor(y|ies)$/,m=>`${m[1]} فئة`],
+  [/^Changed (.+)$/,m=>`اتغير: ${m[1]}`],
+  [/^Trial · (\d+)d$/,m=>`تجريبي · ${m[1]} يوم`],
+  [/^Copyright © (\d{4}) (.+)$/,m=>`© ${m[1]} ${m[2]}`],
+];

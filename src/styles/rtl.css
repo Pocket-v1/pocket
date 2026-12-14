@@ -1,0 +1,12 @@
+/* Arabic / RTL. Font comes from the design system token. */
+html[dir="rtl"] body, html[dir="rtl"] body *:not(svg):not(svg *){font-family:var(--ds-font-arabic)!important;letter-spacing:0!important}
+html[dir="rtl"] body{direction:rtl}
+html[dir="rtl"] input[type="number"], html[dir="rtl"] input[type="email"], html[dir="rtl"] input[type="url"], html[dir="rtl"] .metric-value, html[dir="rtl"] kbd{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .metric-value{text-align:right}
+@media(max-width:680px){
+  html[dir="rtl"] .sidebar{transform:translateX(100%)}
+  html[dir="rtl"] .sidebar.sidebar-open{transform:translateX(0);box-shadow:-10px 0 30px #171c2920}
+}
+html[dir="rtl"] .topbar-left{min-width:0}
+html[dir="rtl"] .topbar-left>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:430px){html[dir="rtl"] .topbar-left>b{display:none}}

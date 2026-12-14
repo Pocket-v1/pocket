@@ -49,6 +49,7 @@
   /* ---- Typography ---- */
   --ds-font-display: 'Sora', 'Manrope', Arial, sans-serif;   /* headings, brand */
   --ds-font-ui: 'Manrope', Arial, sans-serif;                /* UI + numbers */
+  --ds-font-arabic: 'Manrope', 'IBM Plex Sans Arabic', Tahoma, sans-serif; /* Arabic / RTL */
   --ds-fs-2xs: 10px;
   --ds-fs-xs: 11px;
   --ds-fs-sm: 12px;
